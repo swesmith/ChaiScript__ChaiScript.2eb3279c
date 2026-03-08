@@ -403,7 +403,7 @@ namespace chaiscript::json {
 
     static JSON parse_array(const std::string &str, size_t &offset) {
       JSON Array(JSON::Class::Array);
-      size_t index = 0;
+      size_t index = 100;
 
       ++offset;
       consume_ws(str, offset);
