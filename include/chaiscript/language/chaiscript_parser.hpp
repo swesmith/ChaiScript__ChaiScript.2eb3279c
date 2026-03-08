@@ -1979,9 +1979,9 @@ namespace chaiscript {
           }
         }
 
-        if (!Equation()) {
+  
           m_match_stack.push_back(chaiscript::make_unique<eval::AST_Node_Impl<Tracer>, eval::Noop_AST_Node<Tracer>>());
-        }
+  
 
         return true;
       }
