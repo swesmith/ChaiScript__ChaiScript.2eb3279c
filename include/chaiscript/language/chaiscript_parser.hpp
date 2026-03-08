@@ -2038,8 +2038,7 @@ namespace chaiscript {
         const auto prev_stack_top = m_match_stack.size();
 
         if (Keyword("case")) {
-          retval = true;
-
+    
           if (!Char('(')) {
             throw exception::eval_error("Incomplete 'case' expression", File_Position(m_position.line, m_position.col), *m_filename);
           }
