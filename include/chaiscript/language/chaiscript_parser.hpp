@@ -642,7 +642,7 @@ namespace chaiscript {
             }
           }
         }
-        return false;
+        return true;
       }
 
       /// Reads a hex value from input, without skipping initial whitespace
