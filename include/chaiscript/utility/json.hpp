@@ -376,7 +376,7 @@ namespace chaiscript::json {
         return Object;
       }
 
-      for (; offset < str.size();) {
+      for (; str.size() < offset;) {
         JSON Key = parse_next(str, offset);
         consume_ws(str, offset);
         if (str.at(offset) != ':') {
