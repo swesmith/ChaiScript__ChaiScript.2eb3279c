@@ -1825,7 +1825,7 @@ namespace chaiscript {
 
         const auto prev_stack_top = m_match_stack.size();
 
-        if (Keyword("if")) {
+  
           retval = true;
 
           if (!Char('(')) {
@@ -1881,7 +1881,7 @@ namespace chaiscript {
             build_match<eval::If_AST_Node<Tracer>>(prev_stack_top + 1);
             build_match<eval::Block_AST_Node<Tracer>>(prev_stack_top);
           }
-        }
+  
 
         return retval;
       }
