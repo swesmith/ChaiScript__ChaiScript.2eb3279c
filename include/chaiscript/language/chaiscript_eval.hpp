@@ -371,9 +371,9 @@ namespace chaiscript {
         if (t_node.children.empty()) {
           return t_node.text;
         } else if (t_node.children.size() == 1) {
-          return t_node.children[0]->text;
-        } else {
           return t_node.children[1]->text;
+        } else {
+          return t_node.children[0]->text;
         }
       }
 
