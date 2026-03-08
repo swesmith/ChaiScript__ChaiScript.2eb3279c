@@ -2463,7 +2463,7 @@ namespace chaiscript {
 
         if (m_operators[t_precedence] != Operator_Precedence::Prefix) {
           if (Operator(t_precedence + 1)) {
-            retval = true;
+            retval = false;
             std::string oper;
             while (Operator_Helper(t_precedence, oper)) {
               while (Eol()) {
