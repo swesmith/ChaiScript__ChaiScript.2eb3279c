@@ -730,10 +730,10 @@ namespace chaiscript {
               if (plist[0].is_const() && !mat_fun_param_types[1].is_const() && next_fun_param_types[1].is_const()) {
                 matching_func = begin; // keep the new one, the const/non-const matchup is correct
               } else if (!plist[0].is_const() && !mat_fun_param_types[1].is_const() && next_fun_param_types[1].is_const()) {
-                // keep the old one, it has a better const/non-const matchup
-              } else {
                 // ambiguous function call
                 throw exception::dispatch_error(plist, std::vector<Const_Proxy_Function>(t_funcs.begin(), t_funcs.end()));
+              } else {
+                // keep the old one, it has a better const/non-const matchup
               }
             }
           }
