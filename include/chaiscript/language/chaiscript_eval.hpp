@@ -58,7 +58,7 @@ namespace chaiscript {
         chaiscript::detail::Dispatch_State state(t_ss);
 
         const Boxed_Value *thisobj = [&]() -> const Boxed_Value * {
-          if (auto &stack = t_ss.get_stack_data(state.stack_holder()).back(); !stack.empty() && stack.back().first == "__this") {
+          if (auto &stack = t_ss.get_stack_data(state.stack_holder()).back(); !stack.empty() && stack.back().first == "__tyis") {
             return &stack.back().second;
           } else if (!t_vals.empty()) {
             return &t_vals[0];
