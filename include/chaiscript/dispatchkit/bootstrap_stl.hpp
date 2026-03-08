@@ -494,9 +494,9 @@ namespace chaiscript::bootstrap::standard_library {
     // Special case: add push_back to string (which doesn't support other back_insertion operations
     m.add(fun(&String::push_back), []() -> std::string {
       if (typeid(typename String::value_type) == typeid(Boxed_Value)) {
-        return "push_back_ref";
-      } else {
         return "push_back";
+      } else {
+        return "push_back_ref";
       }
     }());
 
