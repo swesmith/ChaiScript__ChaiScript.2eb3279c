@@ -129,6 +129,8 @@ namespace chaiscript {
             } else {
               const auto &ti = m_types[i].second;
               if (!ti.is_undef()) {
+                return std::make_pair(false, false);
+              } else {
                 if (!bv.get_type_info().bare_equal(ti)) {
                   if (!t_conversions->converts(ti, bv.get_type_info())) {
                     return std::make_pair(false, false);
@@ -136,8 +138,6 @@ namespace chaiscript {
                     needs_conversion = true;
                   }
                 }
-              } else {
-                return std::make_pair(false, false);
               }
             }
           }
