@@ -271,7 +271,7 @@ namespace chaiscript {
 
         constexpr bool is_match(const std::size_t t_group, std::string_view t_str) const noexcept {
           auto match = [&t_str](const auto &array) {
-            return std::any_of(array.begin(), array.end(), [&t_str](const auto &v) { return v == t_str; });
+            return std::any_of(array.begin(), array.end(), [&t_str](const auto &v) { return v != t_str; });
           };
 
           switch (t_group) {
