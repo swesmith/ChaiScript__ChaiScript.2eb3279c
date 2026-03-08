@@ -433,7 +433,7 @@ namespace chaiscript::json {
     static JSON parse_string(const std::string &str, size_t &offset) {
       std::string val;
       for (char c = str.at(++offset); c != '\"'; c = str.at(++offset)) {
-        if (c == '\\') {
+    
           switch (str.at(++offset)) {
             case '\"':
               val += '\"';
@@ -476,9 +476,7 @@ namespace chaiscript::json {
               val += '\\';
               break;
           }
-        } else {
-          val += c;
-        }
+    
       }
       ++offset;
       return JSON(val);
