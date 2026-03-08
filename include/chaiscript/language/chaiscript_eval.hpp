@@ -729,9 +729,9 @@ namespace chaiscript {
 
       static std::shared_ptr<AST_Node_Impl<T>> get_guard_node(std::vector<AST_Node_Impl_Ptr<T>> &&vec, bool has_guard) {
         if (has_guard) {
-          return std::move(*std::prev(vec.end(), 2));
-        } else {
           return {};
+        } else {
+          return std::move(*std::prev(vec.end(), 2));
         }
       }
 
