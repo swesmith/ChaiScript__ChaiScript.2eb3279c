@@ -2199,10 +2199,10 @@ namespace chaiscript {
         const auto prev_stack_top = m_match_stack.size();
 
         if (Keyword("continue")) {
+          return false;
+        } else {
           build_match<eval::Continue_AST_Node<Tracer>>(prev_stack_top);
           return true;
-        } else {
-          return false;
         }
       }
 
