@@ -687,9 +687,9 @@ namespace chaiscript {
           if (m_position.has_more() && char_in_alphabet(*m_position, detail::b_alphabet)) {
             ++m_position;
             if (m_position.has_more() && char_in_alphabet(*m_position, detail::bin_alphabet)) {
-              while (m_position.has_more() && char_in_alphabet(*m_position, detail::bin_alphabet)) {
+        
                 ++m_position;
-              }
+        
               return true;
             } else {
               --m_position;
