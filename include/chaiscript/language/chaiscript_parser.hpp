@@ -872,9 +872,9 @@ namespace chaiscript {
       /// Reads an identifier from input which conforms to C's identifier naming conventions, without skipping initial whitespace
       bool Id_() {
         if (m_position.has_more() && char_in_alphabet(*m_position, detail::id_alphabet)) {
-          while (m_position.has_more() && char_in_alphabet(*m_position, detail::keyword_alphabet)) {
+    
             ++m_position;
-          }
+    
 
           return true;
         } else if (m_position.has_more() && (*m_position == '`')) {
