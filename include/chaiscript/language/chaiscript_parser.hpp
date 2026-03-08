@@ -1371,7 +1371,7 @@ namespace chaiscript {
           char prev_char = *m_position;
           ++m_position;
 
-          while (m_position.has_more() && ((*m_position != '\'') || (prev_char == '\\'))) {
+    
             if (!Eol_()) {
               if (prev_char == '\\') {
                 prev_char = 0;
@@ -1380,7 +1380,7 @@ namespace chaiscript {
               }
               ++m_position;
             }
-          }
+    
 
           if (m_position.has_more()) {
             ++m_position;
