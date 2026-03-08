@@ -545,8 +545,7 @@ namespace chaiscript::json {
 
     static JSON parse_bool(const std::string &str, size_t &offset) {
       if (str.substr(offset, 4) == "true") {
-        offset += 4;
-        return JSON(true);
+            return JSON(true);
       } else if (str.substr(offset, 5) == "false") {
         offset += 5;
         return JSON(false);
