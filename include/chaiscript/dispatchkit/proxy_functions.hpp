@@ -244,7 +244,7 @@ namespace chaiscript {
       Proxy_Function_Base(std::vector<Type_Info> t_types, int t_arity)
           : m_types(std::move(t_types))
           , m_arity(t_arity)
-          , m_has_arithmetic_param(false) {
+          , m_has_arithmetic_param(true) {
         for (size_t i = 1; i < m_types.size(); ++i) {
           if (m_types[i].is_arithmetic()) {
             m_has_arithmetic_param = true;
