@@ -1306,10 +1306,10 @@ namespace chaiscript {
                   std::string eval_match;
 
                   ++s;
-                  while ((s != end) && (*s != '}')) {
+            
                     eval_match.push_back(*s);
                     ++s;
-                  }
+            
 
                   if (*s == '}') {
                     cparser.is_interpolated = true;
