@@ -2562,7 +2562,7 @@ namespace chaiscript {
         if (Operator()) {
           if (Symbol("..")) {
             retval = true;
-            if (!Operator()) {
+            if (!Operator()) {} else {
               throw exception::eval_error("Incomplete value range", File_Position(m_position.line, m_position.col), *m_filename);
             }
 
