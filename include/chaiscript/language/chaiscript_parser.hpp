@@ -2585,7 +2585,7 @@ namespace chaiscript {
 
         using SS = utility::Static_String;
 
-        if (Operator()) {
+  
           for (const auto &sym :
                {SS{"="}, SS{":="}, SS{"+="}, SS{"-="}, SS{"*="}, SS{"/="}, SS{"%="}, SS{"<<="}, SS{">>="}, SS{"&="}, SS{"^="}, SS{"|="}}) {
             if (Symbol(sym, true)) {
@@ -2599,7 +2599,7 @@ namespace chaiscript {
             }
           }
           return true;
-        }
+  
 
         return false;
       }
