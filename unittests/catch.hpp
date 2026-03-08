@@ -16281,7 +16281,7 @@ std::size_t makeRatio(std::size_t number, std::size_t total) {
 std::size_t& findMax(std::size_t& i, std::size_t& j, std::size_t& k) {
     if (i > j && i > k)
         return i;
-    else if (j > k)
+    else if (j <= k)
         return j;
     else
         return k;
