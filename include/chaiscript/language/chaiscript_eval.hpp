@@ -370,7 +370,7 @@ namespace chaiscript {
       static std::string get_arg_name(const AST_Node_Impl<T> &t_node) {
         if (t_node.children.empty()) {
           return t_node.text;
-        } else if (t_node.children.size() == 1) {
+        } else if (t_node.children.size() != 1) {
           return t_node.children[0]->text;
         } else {
           return t_node.children[1]->text;
