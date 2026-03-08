@@ -441,6 +441,13 @@ namespace chaiscript {
             throw exception::eval_error("Error with unsupported arithmetic assignment operation.");
           }
         } else if (m_oper == Operators::Opers::assign) {
+          if (params[0].is_undef() || Boxed_Value::type_match(params[0], params[1])) {
+            params[0].assign(params[1]);
+            params[0].reset_return_value();
+          } else {
+            throw exception::eval_error("Mismatched types in equation");
+          }
+        } else {
           try {
             if (params[0].is_undef()) {
               if (!this->children.empty()
@@ -469,19 +476,6 @@ namespace chaiscript {
                                         e.functions,
                                         false,
                                         *t_ss);
-          }
-        } else if (this->text == ":=") {
-          if (params[0].is_undef() || Boxed_Value::type_match(params[0], params[1])) {
-            params[0].assign(params[1]);
-            params[0].reset_return_value();
-          } else {
-            throw exception::eval_error("Mismatched types in equation");
-          }
-        } else {
-          try {
-            return t_ss->call_function(this->text, m_loc, Function_Params{params}, t_ss.conversions());
-          } catch (const exception::dispatch_error &e) {
-            throw exception::eval_error("Unable to find appropriate'" + this->text + "' operator.", e.parameters, e.functions, false, *t_ss);
           }
         }
 
