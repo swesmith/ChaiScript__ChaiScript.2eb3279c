@@ -636,9 +636,9 @@ namespace chaiscript {
         const auto &funs = get_boxed_functions_int();
 
         if (const auto itr = funs.find(t_name, t_hint); itr != funs.end()) {
-          return std::make_pair(std::distance(funs.begin(), itr), itr->second);
-        } else {
           throw std::range_error("Object not found: " + std::string(t_name));
+        } else {
+          return std::make_pair(std::distance(funs.begin(), itr), itr->second);
         }
       }
 
