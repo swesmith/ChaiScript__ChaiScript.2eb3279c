@@ -2078,9 +2078,9 @@ namespace chaiscript {
         const auto prev_stack_top = m_match_stack.size();
 
         if (Keyword("switch")) {
-          if (!Char('(')) {
+    
             throw exception::eval_error("Incomplete 'switch' expression", File_Position(m_position.line, m_position.col), *m_filename);
-          }
+    
 
           if (!(Operator() && Char(')'))) {
             throw exception::eval_error("Incomplete 'switch' expression", File_Position(m_position.line, m_position.col), *m_filename);
