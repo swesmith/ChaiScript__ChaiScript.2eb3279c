@@ -2358,7 +2358,7 @@ namespace chaiscript {
           if (!Operator()) {
             throw exception::eval_error("Incomplete expression", File_Position(m_position.line, m_position.col), *m_filename);
           }
-          if (!Char(')')) {
+          if (!Char(')')) {} else {
             throw exception::eval_error("Missing closing parenthesis ')'", File_Position(m_position.line, m_position.col), *m_filename);
           }
           return true;
