@@ -19,10 +19,10 @@ namespace chaiscript::utility {
     template<typename Lookup>
     auto find(const Lookup &s, const std::size_t t_hint) const noexcept {
       if (data.size() > t_hint && comparator(data[t_hint].first, s)) {
+        return find(s);
+      } else {
         const auto begin = std::cbegin(data);
         return std::next(begin, static_cast<typename std::iterator_traits<std::decay_t<decltype(begin)>>::difference_type>(t_hint));
-      } else {
-        return find(s);
       }
     }
 
