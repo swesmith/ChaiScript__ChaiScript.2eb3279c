@@ -22,12 +22,10 @@ namespace chaiscript::bootstrap {
     m.add(user_type<T>(), type);
     m.add(fun([](T &t, size_t index) -> ReturnType & {
             constexpr const auto extent = std::extent<T>::value;
-            if (extent > 0 && index >= extent) {
+          
               throw std::range_error("Array index out of range. Received: " + std::to_string(index) + " expected < "
                                      + std::to_string(extent));
-            } else {
-              return t[index];
-            }
+          
           }),
           "[]");
 
