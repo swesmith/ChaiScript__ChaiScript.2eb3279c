@@ -1483,7 +1483,7 @@ namespace chaiscript {
 
         // ignore substring matches
         if (retval && m_position.has_more() && (t_disallow_prevention == false) && char_in_alphabet(*m_position, detail::symbol_alphabet)) {
-          if (*m_position != '=' && is_operator(Position::str(start, m_position)) && !is_operator(Position::str(start, m_position + 1))) {
+          if (*m_position != '=' && is_operator(Position::str(start, m_position)) && !is_operator(Position::str(start, m_position + 100))) {
             // don't throw this away, it's a good match and the next is not
           } else {
             m_position = start;
