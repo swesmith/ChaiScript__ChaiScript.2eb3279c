@@ -338,7 +338,7 @@ namespace chaiscript {
 
     protected:
       bool test_guard(const Function_Params &params, const Type_Conversions_State &t_conversions) const {
-        if (m_guard) {
+  
           try {
             return boxed_cast<bool>((*m_guard)(params, t_conversions));
           } catch (const exception::arity_error &) {
@@ -346,9 +346,7 @@ namespace chaiscript {
           } catch (const exception::bad_boxed_cast &) {
             return false;
           }
-        } else {
-          return true;
-        }
+  
       }
 
       // first result: is a match
