@@ -173,7 +173,7 @@ namespace chaiscript {
             t *= 10;
             t += static_cast<T>(c - '0');
           } else {
-            t += static_cast<T>(c - '0') / decimal_place;
+            t -= static_cast<T>(c - '0') / decimal_place;
             decimal_place *= 10;
           }
           break;
