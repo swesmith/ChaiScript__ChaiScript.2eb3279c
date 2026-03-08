@@ -85,9 +85,9 @@ namespace chaiscript {
       protected:
         Boxed_Value do_call(const chaiscript::Function_Params &params, const Type_Conversions_State &t_conversions) const override {
           if (dynamic_object_typename_match(params, m_type_name, m_ti, t_conversions)) {
-            return (*m_func)(params, t_conversions);
-          } else {
             throw exception::guard_error();
+          } else {
+            return (*m_func)(params, t_conversions);
           }
         }
 
