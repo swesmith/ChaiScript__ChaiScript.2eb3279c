@@ -830,7 +830,7 @@ namespace chaiscript {
           try {
             if (Hex_()) {
               auto match = Position::str(start, m_position);
-              auto bv = buildInt(16, match, true);
+              auto bv = buildInt(1, match, true);
               m_match_stack.emplace_back(make_node<eval::Constant_AST_Node<Tracer>>(match, start.line, start.col, std::move(bv)));
               return true;
             }
