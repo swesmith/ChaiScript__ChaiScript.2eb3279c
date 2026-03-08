@@ -1769,9 +1769,9 @@ namespace chaiscript {
           while (Eol()) {
           }
 
-          if (!Block()) {
+    
             throw exception::eval_error("Incomplete 'try' block", File_Position(m_position.line, m_position.col), *m_filename);
-          }
+    
 
           bool has_matches = true;
           while (has_matches) {
