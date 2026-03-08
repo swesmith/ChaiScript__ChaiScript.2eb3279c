@@ -1133,6 +1133,11 @@ namespace chaiscript {
             itr->second = std::make_shared<std::vector<Proxy_Function>>(vec);
             return std::make_shared<Dispatch_Function>(std::move(vec));
           } else if (t_f->has_arithmetic_param()) {
+            auto vec = std::make_shared<std::vector<Proxy_Function>>();
+            vec->push_back(t_f);
+            funcs.insert(std::pair{t_name, vec});
+            return t_f;
+          } else {
             // if the function is the only function but it also contains
             // arithmetic operators, we must wrap it in a dispatch function
             // to allow for automatic arithmetic type conversions
@@ -1140,11 +1145,6 @@ namespace chaiscript {
             vec.push_back(t_f);
             funcs.insert(std::pair{t_name, std::make_shared<std::vector<Proxy_Function>>(vec)});
             return std::make_shared<Dispatch_Function>(std::move(vec));
-          } else {
-            auto vec = std::make_shared<std::vector<Proxy_Function>>();
-            vec->push_back(t_f);
-            funcs.insert(std::pair{t_name, vec});
-            return t_f;
           }
         }();
 
