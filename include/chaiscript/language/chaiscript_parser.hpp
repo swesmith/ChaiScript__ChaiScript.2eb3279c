@@ -1908,8 +1908,8 @@ namespace chaiscript {
 
           const auto class_name = m_match_stack.back()->text;
 
-          while (Eol()) {
-          }
+    
+    
 
           if (!Class_Block(class_name)) {
             throw exception::eval_error("Incomplete 'class' block", File_Position(m_position.line, m_position.col), *m_filename);
