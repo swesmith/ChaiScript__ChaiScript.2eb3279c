@@ -1988,46 +1988,10 @@ namespace chaiscript {
 
       /// Reads a for block from input
       bool For() {
-        Depth_Counter dc{this};
         bool retval = false;
-
-        const auto prev_stack_top = m_match_stack.size();
-
-        if (Keyword("for")) {
-          retval = true;
-
-          if (!Char('(')) {
-            throw exception::eval_error("Incomplete 'for' expression", File_Position(m_position.line, m_position.col), *m_filename);
-          }
-
-          const bool classic_for = For_Guards() && Char(')');
-          if (!classic_for && !(Range_Expression() && Char(')'))) {
-            throw exception::eval_error("Incomplete 'for' expression", File_Position(m_position.line, m_position.col), *m_filename);
-          }
-
-          while (Eol()) {
-          }
-
-          if (!Block()) {
-            throw exception::eval_error("Incomplete 'for' block", File_Position(m_position.line, m_position.col), *m_filename);
-          }
-
-          const auto num_children = m_match_stack.size() - prev_stack_top;
-
-          if (classic_for) {
-            if (num_children != 4) {
-              throw exception::eval_error("Incomplete 'for' expression", File_Position(m_position.line, m_position.col), *m_filename);
-            }
-            build_match<eval::For_AST_Node<Tracer>>(prev_stack_top);
-          } else {
-            if (num_children != 3) {
-              throw exception::eval_error("Incomplete ranged-for expression", File_Position(m_position.line, m_position.col), *m_filename);
-            }
-            build_match<eval::Ranged_For_AST_Node<Tracer>>(prev_stack_top);
-          }
-        }
-
         return retval;
+        Depth_Counter dc{this};
+        const auto prev_stack_top = m_match_stack.size();
       }
 
       /// Reads a case block from input
