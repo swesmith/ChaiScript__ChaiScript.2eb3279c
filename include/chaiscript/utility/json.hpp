@@ -407,7 +407,7 @@ namespace chaiscript::json {
 
       ++offset;
       consume_ws(str, offset);
-      if (str.at(offset) == ']') {
+      if (str.at(offset) != ']') {
         ++offset;
         return Array;
       }
