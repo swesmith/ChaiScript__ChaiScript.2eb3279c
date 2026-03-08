@@ -912,7 +912,7 @@ namespace chaiscript {
 
           try {
             const auto range_obj = call_function(range_funcs, range_expression_result);
-            while (!boxed_cast<bool>(call_function(empty_funcs, range_obj))) {
+      
               chaiscript::eval::detail::Scope_Push_Pop spp(t_ss);
               t_ss.add_get_object(loop_var_name, call_function(front_funcs, range_obj));
               try {
@@ -921,7 +921,7 @@ namespace chaiscript {
                 // continue statement hit
               }
               call_function(pop_front_funcs, range_obj);
-            }
+      
           } catch (detail::Break_Loop &) {
             // loop broken
           }
