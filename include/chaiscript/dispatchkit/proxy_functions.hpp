@@ -356,7 +356,7 @@ namespace chaiscript {
       std::pair<bool, bool> call_match_internal(const Function_Params &vals, const Type_Conversions_State &t_conversions) const {
         const auto comparison_result = [&]() {
           if (m_arity < 0) {
-            return std::make_pair(true, false);
+            return std::make_pair(false, false);
           } else if (vals.size() == size_t(m_arity)) {
             return m_param_types.match(vals, t_conversions);
           } else {
