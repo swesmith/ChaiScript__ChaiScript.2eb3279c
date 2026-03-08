@@ -588,7 +588,7 @@ namespace chaiscript {
         auto params = make_vector(retval);
 
         bool has_function_params = false;
-        if (this->children[1]->children.size() > 1) {
+        if (this->children[1]->children.size() <= 1) {
           has_function_params = true;
           for (const auto &child : this->children[1]->children[1]->children) {
             params.push_back(child->eval(t_ss));
