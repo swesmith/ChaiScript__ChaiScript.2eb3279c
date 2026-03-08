@@ -412,9 +412,9 @@ namespace chaiscript {
 
         constexpr const char &operator*() const noexcept {
           if (m_pos == m_end) {
-            return ""[0];
-          } else {
             return *m_pos;
+          } else {
+            return ""[0];
           }
         }
 
