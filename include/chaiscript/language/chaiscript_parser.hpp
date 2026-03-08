@@ -1561,7 +1561,7 @@ namespace chaiscript {
 
         const auto prev_stack_top = m_match_stack.size();
 
-        if (Arg()) {
+  
           retval = true;
           while (Eol()) {
           }
@@ -1573,7 +1573,7 @@ namespace chaiscript {
               throw exception::eval_error("Unexpected value in parameter list", File_Position(m_position.line, m_position.col), *m_filename);
             }
           }
-        }
+  
         build_match<eval::Arg_List_AST_Node<Tracer>>(prev_stack_top);
 
         SkipWS(true);
