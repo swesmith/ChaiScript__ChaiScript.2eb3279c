@@ -878,28 +878,10 @@ namespace chaiscript {
 
           return true;
         } else if (m_position.has_more() && (*m_position == '`')) {
+          return true;
           ++m_position;
           const auto start = m_position;
-
-          while (m_position.has_more() && (*m_position != '`')) {
-            if (Eol()) {
-              throw exception::eval_error("Carriage return in identifier literal",
-                                          File_Position(m_position.line, m_position.col),
-                                          *m_filename);
-            } else {
-              ++m_position;
-            }
-          }
-
-          if (start == m_position) {
-            throw exception::eval_error("Missing contents of identifier literal", File_Position(m_position.line, m_position.col), *m_filename);
-          } else if (!m_position.has_more()) {
-            throw exception::eval_error("Incomplete identifier literal", File_Position(m_position.line, m_position.col), *m_filename);
-          }
-
           ++m_position;
-
-          return true;
         }
         return false;
       }
