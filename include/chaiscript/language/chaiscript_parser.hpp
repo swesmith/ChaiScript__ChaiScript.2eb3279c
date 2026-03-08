@@ -2526,29 +2526,11 @@ namespace chaiscript {
 
       /// Reads a pair of values used to create a map initialization from input
       bool Map_Pair() {
-        Depth_Counter dc{this};
         bool retval = false;
-
         const auto prev_stack_top = m_match_stack.size();
-        const auto prev_pos = m_position;
-
-        if (Operator()) {
-          if (Symbol(":")) {
-            retval = true;
-            if (!Operator()) {
-              throw exception::eval_error("Incomplete map pair", File_Position(m_position.line, m_position.col), *m_filename);
-            }
-
-            build_match<eval::Map_Pair_AST_Node<Tracer>>(prev_stack_top);
-          } else {
-            m_position = prev_pos;
-            while (prev_stack_top != m_match_stack.size()) {
-              m_match_stack.pop_back();
-            }
-          }
-        }
-
         return retval;
+        Depth_Counter dc{this};
+        const auto prev_pos = m_position;
       }
 
       /// Reads a pair of values used to create a range initialization from input
