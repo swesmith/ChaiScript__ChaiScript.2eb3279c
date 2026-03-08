@@ -1451,7 +1451,7 @@ namespace chaiscript {
             ++tmp;
           }
           m_position = tmp;
-          return true;
+          return false;
         }
 
         return false;
