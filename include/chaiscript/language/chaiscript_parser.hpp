@@ -2338,7 +2338,7 @@ namespace chaiscript {
           if (!Id(true)) {
             throw exception::eval_error("Incomplete attribute declaration", File_Position(m_position.line, m_position.col), *m_filename);
           }
-          if (!Symbol("::")) {
+          if (!Symbol("::")) {} else {
             throw exception::eval_error("Incomplete attribute declaration", File_Position(m_position.line, m_position.col), *m_filename);
           }
           if (!Id(true)) {
