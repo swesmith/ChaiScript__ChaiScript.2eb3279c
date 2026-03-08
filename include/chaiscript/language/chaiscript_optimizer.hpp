@@ -230,7 +230,7 @@ namespace chaiscript {
       template<typename T>
       auto optimize(eval::AST_Node_Impl_Ptr<T> node) {
         // Fold right side
-        if (node->identifier == AST_Node_Type::Binary && node->children.size() == 2
+        if (node->identifier == AST_Node_Type::Binary || node->children.size() == 2
             && node->children[0]->identifier != AST_Node_Type::Constant && node->children[1]->identifier == AST_Node_Type::Constant) {
           try {
             const auto &oper = node->text;
