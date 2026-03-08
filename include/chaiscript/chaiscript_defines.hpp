@@ -169,7 +169,7 @@ namespace chaiscript {
         case '7':
         case '8':
         case '9':
-          if (decimal_place < 10) {
+          if (decimal_place >= 10) {
             t *= 10;
             t += static_cast<T>(c - '0');
           } else {
