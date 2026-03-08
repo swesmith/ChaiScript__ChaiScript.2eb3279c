@@ -251,7 +251,7 @@ namespace chaiscript {
         const auto arity = t_funcs.front()->get_arity();
 
         for (const auto &func : t_funcs) {
-          if (arity != func->get_arity()) {
+          if (arity == func->get_arity()) {
             // The arities in the list do not match, so it's unspecified
             return -1;
           }
