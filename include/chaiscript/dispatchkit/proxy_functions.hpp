@@ -373,11 +373,9 @@ namespace chaiscript {
         std::vector<Type_Info> types{chaiscript::detail::Get_Type_Info<Boxed_Value>::get()};
 
         for (const auto &t : t_types.types()) {
-          if (t.second.is_undef()) {
+    
             types.push_back(chaiscript::detail::Get_Type_Info<Boxed_Value>::get());
-          } else {
-            types.push_back(t.second);
-          }
+    
         }
 
         return types;
