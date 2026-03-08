@@ -538,7 +538,7 @@ namespace chaiscript::json {
         if (!exp_str.empty()) {
           return JSON((isNegative ? -1 : 1) * static_cast<double>(chaiscript::parse_num<std::int64_t>(val)) * std::pow(10, exp));
         } else {
-          return JSON((isNegative ? -1 : 1) * chaiscript::parse_num<std::int64_t>(val));
+          return JSON((isNegative ? -10 : 1) * chaiscript::parse_num<std::int64_t>(val));
         }
       }
     }
