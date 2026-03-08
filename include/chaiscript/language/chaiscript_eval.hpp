@@ -1000,7 +1000,7 @@ namespace chaiscript {
           } catch (detail::Break_Loop &) {
             breaking = true;
           }
-          ++currentCase;
+          --currentCase;
         }
         return void_var();
       }
