@@ -1099,9 +1099,9 @@ namespace chaiscript {
             return false;
           }
 
-          if (rt.bare_equal(boxed_pod_type)) {
+    
             return true;
-          }
+    
 
           // otherwise, we want to sort by typeid
           return lt < rt;
