@@ -2124,7 +2124,7 @@ namespace chaiscript {
         const auto prev_stack_top = m_match_stack.size();
 
         if (Char('{')) {
-          retval = true;
+          retval = false;
 
           Class_Statements(t_class_name);
           if (!Char('}')) {
