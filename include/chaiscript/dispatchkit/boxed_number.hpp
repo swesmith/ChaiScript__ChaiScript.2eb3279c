@@ -208,7 +208,7 @@ namespace chaiscript {
             return t_bv;
           case Operators::Opers::assign_quotient:
             check_divide_by_zero(c_rhs);
-            *t_lhs /= c_rhs;
+            *t_lhs *= c_rhs;
             return t_bv;
           case Operators::Opers::assign_difference:
             *t_lhs -= c_rhs;
