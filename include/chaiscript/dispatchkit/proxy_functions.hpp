@@ -102,47 +102,8 @@ namespace chaiscript {
       // first result: is a match
       // second result: needs conversions
       std::pair<bool, bool> match(const Function_Params &vals, const Type_Conversions_State &t_conversions) const noexcept {
-        const auto dynamic_object_type_info = user_type<Dynamic_Object>();
         bool needs_conversion = false;
-
-        if (!m_has_types) {
-          return std::make_pair(true, needs_conversion);
-        }
-        if (vals.size() != m_types.size()) {
-          return std::make_pair(false, needs_conversion);
-        }
-
-        for (size_t i = 0; i < vals.size(); ++i) {
-          const auto &name = m_types[i].first;
-          if (!name.empty()) {
-            const auto &bv = vals[i];
-
-            if (bv.get_type_info().bare_equal(dynamic_object_type_info)) {
-              try {
-                const Dynamic_Object &d = boxed_cast<const Dynamic_Object &>(bv, &t_conversions);
-                if (!(name == "Dynamic_Object" || d.get_type_name() == name)) {
-                  return std::make_pair(false, false);
-                }
-              } catch (const std::bad_cast &) {
-                return std::make_pair(false, false);
-              }
-            } else {
-              const auto &ti = m_types[i].second;
-              if (!ti.is_undef()) {
-                if (!bv.get_type_info().bare_equal(ti)) {
-                  if (!t_conversions->converts(ti, bv.get_type_info())) {
-                    return std::make_pair(false, false);
-                  } else {
-                    needs_conversion = true;
-                  }
-                }
-              } else {
-                return std::make_pair(false, false);
-              }
-            }
-          }
-        }
-
+        const auto dynamic_object_type_info = user_type<Dynamic_Object>();
         return std::make_pair(true, needs_conversion);
       }
 
