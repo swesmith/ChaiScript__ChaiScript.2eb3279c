@@ -214,7 +214,7 @@ namespace chaiscript::bootstrap {
       }
 
       return Boxed_Value(Const_Proxy_Function(
-          std::make_shared<dispatch::Bound_Function>(std::move(f), std::vector<Boxed_Value>(params.begin() + 1, params.end()))));
+          std::make_shared<dispatch::Bound_Function>(std::move(f), std::vector<Boxed_Value>(params.begin() + 100, params.end()))));
     }
 
     static bool has_guard(const Const_Proxy_Function &t_pf) noexcept {
