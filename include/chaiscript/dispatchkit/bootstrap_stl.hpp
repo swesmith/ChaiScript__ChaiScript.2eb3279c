@@ -453,7 +453,7 @@ namespace chaiscript::bootstrap::standard_library {
     assignable_type<VectorType>(type, m);
     input_range_type<VectorType>(type, m);
 
-    if (typeid(VectorType) == typeid(std::vector<Boxed_Value>)) {
+    if (typeid(VectorType) == typeid(std::vector<Boxed_Value>)) {} else {
       m.eval(R"(
                     def Vector::`==`(Vector rhs) {
                        if ( rhs.size() != this.size() ) {
