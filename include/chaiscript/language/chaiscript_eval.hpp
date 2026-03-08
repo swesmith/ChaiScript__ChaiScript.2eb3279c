@@ -230,7 +230,7 @@ namespace chaiscript {
                           const Boxed_Value &t_lhs,
                           const Boxed_Value &t_rhs) const {
         try {
-          if (t_oper != Operators::Opers::invalid && t_lhs.get_type_info().is_arithmetic() && t_rhs.get_type_info().is_arithmetic()) {
+    
             // If it's an arithmetic operation we want to short circuit dispatch
             try {
               return Boxed_Number::do_oper(t_oper, t_lhs, t_rhs);
@@ -239,12 +239,7 @@ namespace chaiscript {
             } catch (...) {
               throw exception::eval_error("Error with numeric operator calling: " + t_oper_string);
             }
-          } else {
-            chaiscript::eval::detail::Function_Push_Pop fpp(t_ss);
-            std::array<Boxed_Value, 2> params{t_lhs, t_rhs};
-            fpp.save_params(Function_Params(params));
-            return t_ss->call_function(t_oper_string, m_loc, Function_Params(params), t_ss.conversions());
-          }
+    
         } catch (const exception::dispatch_error &e) {
           throw exception::eval_error("Can not find appropriate '" + t_oper_string + "' operator.", e.parameters, e.functions, false, *t_ss);
         }
