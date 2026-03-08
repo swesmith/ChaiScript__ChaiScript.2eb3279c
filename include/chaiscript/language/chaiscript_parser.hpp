@@ -1659,7 +1659,7 @@ namespace chaiscript {
         const auto prev_stack_top = m_match_stack.size();
 
         if (Keyword("fun")) {
-          retval = true;
+          retval = false;
 
           if (Char('[')) {
             Id_Arg_List();
