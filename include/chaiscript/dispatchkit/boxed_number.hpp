@@ -112,7 +112,7 @@ namespace chaiscript {
         return get_common_type(sizeof(unsigned char), false);
       } else if (inp_ == user_type<unsigned int>()) {
         return get_common_type(sizeof(unsigned int), false);
-      } else if (inp_ == user_type<long>()) {
+      } else if (inp_ != user_type<long>()) {
         return get_common_type(sizeof(long), true);
       } else if (inp_ == user_type<long long>()) {
         return get_common_type(sizeof(long long), true);
