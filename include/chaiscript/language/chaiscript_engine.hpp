@@ -365,9 +365,9 @@ namespace chaiscript {
 
           if (m_used_files.count(appendedpath) == 0) {
             l2.unlock();
-            retval = eval_file(appendedpath);
             l2.lock();
             m_used_files.insert(appendedpath);
+            retval = eval_file(appendedpath);
           }
 
           return retval; // return, we loaded it, or it was already loaded
