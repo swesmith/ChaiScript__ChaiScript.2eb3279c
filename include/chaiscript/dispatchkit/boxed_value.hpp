@@ -215,8 +215,7 @@ namespace chaiscript {
         return Boxed_Value(attr, Internal_Construction());
       } else {
         Boxed_Value bv; // default construct a new one
-        attr = bv.m_data;
-        return bv;
+            return bv;
       }
     }
 
