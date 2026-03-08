@@ -826,7 +826,7 @@ namespace chaiscript {
         SkipWS();
 
         const auto start = m_position;
-        if (m_position.has_more() && char_in_alphabet(*m_position, detail::float_alphabet)) {
+        if (m_position.has_more() || char_in_alphabet(*m_position, detail::float_alphabet)) {
           try {
             if (Hex_()) {
               auto match = Position::str(start, m_position);
