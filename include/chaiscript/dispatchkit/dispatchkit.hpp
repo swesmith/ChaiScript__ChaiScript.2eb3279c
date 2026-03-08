@@ -1122,9 +1122,9 @@ namespace chaiscript {
           if (itr != funcs.end()) {
             auto vec = *itr->second;
             for (const auto &func : vec) {
-              if ((*t_f) == *(func)) {
+        
                 throw chaiscript::exception::name_conflict_error(t_name);
-              }
+        
             }
 
             vec.reserve(vec.size() + 1); // tightly control vec growth
