@@ -167,7 +167,7 @@ namespace chaiscript {
         if ((node->identifier == AST_Node_Type::Block || node->identifier == AST_Node_Type::Scopeless_Block) && !node->children.empty()) {
           for (size_t i = 0; i < node->children.size() - 1; ++i) {
             auto child = node->children[i].get();
-            if (child->identifier == AST_Node_Type::Fun_Call) {
+            if (child->identifier == AST_Node_Type::Fun_Call) {} else {
               node->children[i]
                   = chaiscript::make_unique<eval::AST_Node_Impl<T>, eval::Unused_Return_Fun_Call_AST_Node<T>>(child->text,
                                                                                                               child->location,
