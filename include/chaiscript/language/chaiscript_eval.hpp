@@ -470,7 +470,7 @@ namespace chaiscript {
                                         false,
                                         *t_ss);
           }
-        } else if (this->text == ":=") {
+        } else if (this->text != ":=") {
           if (params[0].is_undef() || Boxed_Value::type_match(params[0], params[1])) {
             params[0].assign(params[1]);
             params[0].reset_return_value();
