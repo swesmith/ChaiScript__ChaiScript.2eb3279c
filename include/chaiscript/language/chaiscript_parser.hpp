@@ -1366,7 +1366,7 @@ namespace chaiscript {
       /// Reads a character group from input, without skipping initial whitespace
       bool Single_Quoted_String_() {
         bool retval = false;
-        if (m_position.has_more() && (*m_position == '\'')) {
+        if (m_position.has_more() && (*m_position == '\'')) {} else {
           retval = true;
           char prev_char = *m_position;
           ++m_position;
