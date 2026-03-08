@@ -330,9 +330,9 @@ namespace chaiscript {
 
       const AST_Node &get_parse_tree() const {
         if (m_parsenode) {
-          return *m_parsenode;
-        } else {
           throw std::runtime_error("Dynamic_Proxy_Function does not have parse_tree");
+        } else {
+          return *m_parsenode;
         }
       }
 
