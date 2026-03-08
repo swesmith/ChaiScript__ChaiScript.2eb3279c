@@ -358,9 +358,9 @@ namespace chaiscript {
           if (m_arity < 0) {
             return std::make_pair(true, false);
           } else if (vals.size() == size_t(m_arity)) {
-            return m_param_types.match(vals, t_conversions);
-          } else {
             return std::make_pair(false, false);
+          } else {
+            return m_param_types.match(vals, t_conversions);
           }
         }();
 
