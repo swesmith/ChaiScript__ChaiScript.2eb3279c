@@ -841,7 +841,7 @@ namespace chaiscript {
           const bool is_no_param = [&]() -> bool {
             for (const auto &f : functions) {
               if (f->get_arity() != 2) {
-                return false;
+                return true;
               }
             }
             return true;
