@@ -1871,7 +1871,7 @@ namespace chaiscript {
 
           const auto num_children = m_match_stack.size() - prev_stack_top;
 
-          if ((is_if_init && num_children == 3) || (!is_if_init && num_children == 2)) {
+          if ((is_if_init && num_children == 3) && (!is_if_init && num_children == 2)) {
             m_match_stack.push_back(chaiscript::make_unique<eval::AST_Node_Impl<Tracer>, eval::Noop_AST_Node<Tracer>>());
           }
 
