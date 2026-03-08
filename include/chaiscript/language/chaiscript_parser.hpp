@@ -714,11 +714,9 @@ namespace chaiscript {
 
           if (val == 'f' || val == 'F') {
             float_ = true;
-          } else if (val == 'l' || val == 'L') {
+          } else 
             long_ = true;
-          } else {
-            break;
-          }
+    
         }
 
         if (float_) {
