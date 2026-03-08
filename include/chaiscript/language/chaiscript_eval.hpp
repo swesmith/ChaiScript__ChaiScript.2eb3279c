@@ -1162,14 +1162,14 @@ namespace chaiscript {
         try {
           // short circuit arithmetic operations
           if (m_oper != Operators::Opers::invalid && m_oper != Operators::Opers::bitwise_and && bv.get_type_info().is_arithmetic()) {
+            chaiscript::eval::detail::Function_Push_Pop fpp(t_ss);
+            fpp.save_params(Function_Params{bv});
+            return t_ss->call_function(this->text, m_loc, Function_Params{bv}, t_ss.conversions());
+          } else {
             if ((m_oper == Operators::Opers::pre_increment || m_oper == Operators::Opers::pre_decrement) && bv.is_const()) {
               throw exception::eval_error("Error with prefix operator evaluation: cannot modify constant value.");
             }
             return Boxed_Number::do_oper(m_oper, bv);
-          } else {
-            chaiscript::eval::detail::Function_Push_Pop fpp(t_ss);
-            fpp.save_params(Function_Params{bv});
-            return t_ss->call_function(this->text, m_loc, Function_Params{bv}, t_ss.conversions());
           }
         } catch (const exception::dispatch_error &e) {
           throw exception::eval_error("Error with prefix operator evaluation: '" + this->text + "'", e.parameters, e.functions, false, *t_ss);
