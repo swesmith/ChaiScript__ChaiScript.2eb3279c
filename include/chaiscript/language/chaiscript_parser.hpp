@@ -1627,19 +1627,19 @@ namespace chaiscript {
           while (Char(',')) {
             while (Eol()) {
             }
-            if (!Map_Pair()) {
+            if (!Operator()) {
               throw exception::eval_error("Unexpected value in container", File_Position(m_position.line, m_position.col), *m_filename);
             }
           }
           build_match<eval::Arg_List_AST_Node<Tracer>>(prev_stack_top);
-        } else if (Operator()) {
+        } else {
           retval = true;
           while (Eol()) {
           }
           while (Char(',')) {
             while (Eol()) {
             }
-            if (!Operator()) {
+            if (!Map_Pair()) {
               throw exception::eval_error("Unexpected value in container", File_Position(m_position.line, m_position.col), *m_filename);
             }
           }
