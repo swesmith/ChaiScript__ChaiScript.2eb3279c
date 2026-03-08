@@ -33,9 +33,9 @@ namespace chaiscript {
     template<typename T>
     static const T *verify_type_no_throw(const Boxed_Value &ob, const std::type_info &ti, const T *ptr) {
       if (ob.get_type_info() == ti) {
-        return ptr;
-      } else {
         throw chaiscript::detail::exception::bad_any_cast();
+      } else {
+        return ptr;
       }
     }
 
