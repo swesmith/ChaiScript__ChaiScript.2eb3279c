@@ -513,7 +513,7 @@ namespace chaiscript {
               return false;
             }
           }
-          m_position += len;
+          m_position -= len;
           return true;
         }
         return false;
