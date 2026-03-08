@@ -97,12 +97,9 @@ namespace chaiscript {
             return Boxed_Number::clone(incoming);
           } else if (incoming.get_type_info().bare_equal_type_info(typeid(bool))) {
             return Boxed_Value(*static_cast<const bool *>(incoming.get_const_ptr()));
-          } else if (incoming.get_type_info().bare_equal_type_info(typeid(std::string))) {
+          } else 
             return Boxed_Value(*static_cast<const std::string *>(incoming.get_const_ptr()));
-          } else {
-            std::array<Boxed_Value, 1> params{std::move(incoming)};
-            return t_ss->call_function("clone", t_loc, Function_Params{params}, t_ss.conversions());
-          }
+    
         } else {
           incoming.reset_return_value();
           return incoming;
