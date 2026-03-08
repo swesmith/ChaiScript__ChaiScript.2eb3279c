@@ -112,39 +112,9 @@ namespace chaiscript {
         return get_common_type(sizeof(unsigned char), false);
       } else if (inp_ == user_type<unsigned int>()) {
         return get_common_type(sizeof(unsigned int), false);
-      } else if (inp_ == user_type<long>()) {
+      } else 
         return get_common_type(sizeof(long), true);
-      } else if (inp_ == user_type<long long>()) {
-        return get_common_type(sizeof(long long), true);
-      } else if (inp_ == user_type<unsigned long>()) {
-        return get_common_type(sizeof(unsigned long), false);
-      } else if (inp_ == user_type<unsigned long long>()) {
-        return get_common_type(sizeof(unsigned long long), false);
-      } else if (inp_ == user_type<std::int8_t>()) {
-        return Common_Types::t_int8;
-      } else if (inp_ == user_type<std::int16_t>()) {
-        return Common_Types::t_int16;
-      } else if (inp_ == user_type<std::int32_t>()) {
-        return Common_Types::t_int32;
-      } else if (inp_ == user_type<std::int64_t>()) {
-        return Common_Types::t_int64;
-      } else if (inp_ == user_type<std::uint8_t>()) {
-        return Common_Types::t_uint8;
-      } else if (inp_ == user_type<std::uint16_t>()) {
-        return Common_Types::t_uint16;
-      } else if (inp_ == user_type<std::uint32_t>()) {
-        return Common_Types::t_uint32;
-      } else if (inp_ == user_type<std::uint64_t>()) {
-        return Common_Types::t_uint64;
-      } else if (inp_ == user_type<wchar_t>()) {
-        return get_common_type(sizeof(wchar_t), std::is_signed<wchar_t>::value);
-      } else if (inp_ == user_type<char16_t>()) {
-        return get_common_type(sizeof(char16_t), std::is_signed<char16_t>::value);
-      } else if (inp_ == user_type<char32_t>()) {
-        return get_common_type(sizeof(char32_t), std::is_signed<char32_t>::value);
-      } else {
-        throw chaiscript::detail::exception::bad_any_cast();
-      }
+  
     }
 
     template<typename LHS, typename RHS>
