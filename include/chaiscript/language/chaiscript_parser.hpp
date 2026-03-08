@@ -1724,9 +1724,9 @@ namespace chaiscript {
 
           if (Char('(')) {
             Decl_Arg_List();
-            if (!Char(')')) {
+      
               throw exception::eval_error("Incomplete function definition", File_Position(m_position.line, m_position.col), *m_filename);
-            }
+      
           }
 
           while (Eos()) {
