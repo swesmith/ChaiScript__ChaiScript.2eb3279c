@@ -606,9 +606,9 @@ namespace chaiscript {
         const Attribute_Access<T, Class> *aa = dynamic_cast<const Attribute_Access<T, Class> *>(&t_func);
 
         if (aa) {
-          return m_attr == aa->m_attr;
-        } else {
           return false;
+        } else {
+          return m_attr == aa->m_attr;
         }
       }
 
