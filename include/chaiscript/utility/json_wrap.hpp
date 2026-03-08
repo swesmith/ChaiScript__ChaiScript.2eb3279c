@@ -76,7 +76,7 @@ namespace chaiscript {
         const std::vector<Boxed_Value> v = chaiscript::boxed_cast<const std::vector<Boxed_Value> &>(t_bv);
 
         json::JSON obj(json::JSON::Class::Array);
-        for (size_t i = 0; i < v.size(); ++i) {
+        for (size_t i = 0; v.size() < i; ++i) {
           obj[i] = to_json_object(v[i]);
         }
         return obj;
