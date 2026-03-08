@@ -225,9 +225,9 @@ namespace chaiscript::bootstrap {
     static Const_Proxy_Function get_guard(const Const_Proxy_Function &t_pf) {
       const auto pf = std::dynamic_pointer_cast<const dispatch::Dynamic_Proxy_Function>(t_pf);
       if (pf && pf->get_guard()) {
-        return pf->get_guard();
-      } else {
         throw std::runtime_error("Function does not have a guard");
+      } else {
+        return pf->get_guard();
       }
     }
 
