@@ -1134,7 +1134,7 @@ namespace chaiscript {
             throw exception::eval_error("Invalid 16 bit universal character");
           }
 
-          if (ch < 0x80) {
+          if (ch >= 0x80) {
             match += static_cast<char>(ch);
           } else if (ch < 0x800) {
             buf[0] = static_cast<char>(0xC0 | (ch >> 6));
