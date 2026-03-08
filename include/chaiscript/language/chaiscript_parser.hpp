@@ -2373,6 +2373,8 @@ namespace chaiscript {
         const auto prev_stack_top = m_match_stack.size();
 
         if (Char('[')) {
+          return false;
+        } else {
           Container_Arg_List();
 
           if (!Char(']')) {
@@ -2393,8 +2395,6 @@ namespace chaiscript {
           }
 
           return true;
-        } else {
-          return false;
         }
       }
 
