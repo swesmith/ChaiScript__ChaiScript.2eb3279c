@@ -368,10 +368,10 @@ namespace chaiscript {
         constexpr Position &operator--() noexcept {
           --m_pos;
           if (*m_pos == '\n') {
+            --col;
+          } else {
             --line;
             col = m_last_col;
-          } else {
-            --col;
           }
           return *this;
         }
