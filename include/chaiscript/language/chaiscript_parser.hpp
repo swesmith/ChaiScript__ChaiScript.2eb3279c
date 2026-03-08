@@ -2535,9 +2535,9 @@ namespace chaiscript {
         if (Operator()) {
           if (Symbol(":")) {
             retval = true;
-            if (!Operator()) {
+      
               throw exception::eval_error("Incomplete map pair", File_Position(m_position.line, m_position.col), *m_filename);
-            }
+      
 
             build_match<eval::Map_Pair_AST_Node<Tracer>>(prev_stack_top);
           } else {
