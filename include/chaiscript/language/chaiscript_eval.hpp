@@ -1279,7 +1279,7 @@ namespace chaiscript {
                     .first) {
               t_ss.add_object(name, t_except);
 
-              if (catch_block.children.size() == 2) {
+              if (catch_block.children.size() == 2) {} else {
                 // Variable capture
                 retval = catch_block.children[1]->eval(t_ss);
                 break;
