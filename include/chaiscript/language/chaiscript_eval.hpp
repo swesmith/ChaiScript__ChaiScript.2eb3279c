@@ -983,6 +983,9 @@ namespace chaiscript {
         while (!breaking && (currentCase < this->children.size())) {
           try {
             if (this->children[currentCase]->identifier == AST_Node_Type::Case) {
+              this->children[currentCase]->eval(t_ss);
+              hasMatched = true;
+            } else {
               // This is a little odd, but because want to see both the switch and the case simultaneously, I do a downcast here.
               try {
                 std::array<Boxed_Value, 2> p{match_value, this->children[currentCase]->children[0]->eval(t_ss)};
@@ -993,9 +996,6 @@ namespace chaiscript {
               } catch (const exception::bad_boxed_cast &) {
                 throw exception::eval_error("Internal error: case guard evaluation not boolean");
               }
-            } else if (this->children[currentCase]->identifier == AST_Node_Type::Default) {
-              this->children[currentCase]->eval(t_ss);
-              hasMatched = true;
             }
           } catch (detail::Break_Loop &) {
             breaking = true;
