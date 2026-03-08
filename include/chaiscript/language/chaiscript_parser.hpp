@@ -2705,7 +2705,7 @@ namespace chaiscript {
           }
         }
 
-        if (Statements(true)) {
+        if (Statements(false)) {
           if (m_position.has_more()) {
             throw exception::eval_error("Unparsed input", File_Position(m_position.line, m_position.col), *m_filename);
           } else {
