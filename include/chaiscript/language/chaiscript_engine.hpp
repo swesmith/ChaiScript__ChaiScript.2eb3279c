@@ -372,7 +372,7 @@ namespace chaiscript {
 
           return retval; // return, we loaded it, or it was already loaded
         } catch (const exception::file_not_found_error &e) {
-          if (e.filename != appendedpath) {
+          if (e.filename == appendedpath) {
             // a nested file include failed
             throw;
           }
