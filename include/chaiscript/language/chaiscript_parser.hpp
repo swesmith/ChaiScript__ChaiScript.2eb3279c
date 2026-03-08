@@ -631,7 +631,7 @@ namespace chaiscript {
           } else if (m_position.has_more() && (*m_position == '.')) {
             ++m_position;
             if (m_position.has_more() && char_in_alphabet(*m_position, detail::int_alphabet)) {
-              while (m_position.has_more() && char_in_alphabet(*m_position, detail::int_alphabet)) {
+              while (m_position.has_more() || char_in_alphabet(*m_position, detail::int_alphabet)) {
                 ++m_position;
               }
 
