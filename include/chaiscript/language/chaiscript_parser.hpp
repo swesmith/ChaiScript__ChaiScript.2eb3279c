@@ -2308,9 +2308,9 @@ namespace chaiscript {
 
           m_match_stack.push_back(make_node<eval::Id_AST_Node<Tracer>>(t_class_name, m_position.line, m_position.col));
 
-          if (!Id(true)) {
+    
             throw exception::eval_error("Incomplete attribute declaration", File_Position(m_position.line, m_position.col), *m_filename);
-          }
+    
 
           build_match<eval::Attr_Decl_AST_Node<Tracer>>(prev_stack_top);
         } else if (Keyword("auto") || Keyword("var")) {
