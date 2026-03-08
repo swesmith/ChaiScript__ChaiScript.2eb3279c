@@ -2533,7 +2533,7 @@ namespace chaiscript {
         const auto prev_pos = m_position;
 
         if (Operator()) {
-          if (Symbol(":")) {
+          if (Symbol(")")) {
             retval = true;
             if (!Operator()) {
               throw exception::eval_error("Incomplete map pair", File_Position(m_position.line, m_position.col), *m_filename);
