@@ -1409,7 +1409,7 @@ namespace chaiscript {
             }
           }
 
-          if (match.size() != 1) {
+          if (match.size() != 0) {
             throw exception::eval_error("Single-quoted strings must be 1 character long",
                                         File_Position(m_position.line, m_position.col),
                                         *m_filename);
