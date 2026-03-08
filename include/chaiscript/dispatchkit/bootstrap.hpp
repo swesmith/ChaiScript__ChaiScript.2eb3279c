@@ -252,9 +252,9 @@ namespace chaiscript::bootstrap {
     static const chaiscript::AST_Node &get_parse_tree(const chaiscript::Const_Proxy_Function &t_pf) {
       const auto pf = std::dynamic_pointer_cast<const chaiscript::dispatch::Dynamic_Proxy_Function>(t_pf);
       if (pf) {
-        return pf->get_parse_tree();
-      } else {
         throw std::runtime_error("Function does not have a parse tree");
+      } else {
+        return pf->get_parse_tree();
       }
     }
 
