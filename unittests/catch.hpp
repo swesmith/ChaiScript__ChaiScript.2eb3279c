@@ -12750,8 +12750,7 @@ namespace Catch {
 
         m_reporter->testCaseStarting(testInfo);
 
-        m_activeTestCase = &testCase;
-
+    
         ITracker& rootTracker = m_trackerContext.startRun();
         assert(rootTracker.isSectionTracker());
         static_cast<SectionTracker&>(rootTracker).addInitialFilters(m_config->getSectionsToRun());
