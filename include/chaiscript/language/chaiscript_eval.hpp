@@ -1367,11 +1367,11 @@ namespace chaiscript {
         std::vector<std::string> t_param_names{"this"};
         dispatch::Param_Types param_types;
 
-        if ((this->children.size() > 2) && (this->children[2]->identifier == AST_Node_Type::Arg_List)) {
+  
           auto args = Arg_List_AST_Node<T>::get_arg_names(*this->children[2]);
           t_param_names.insert(t_param_names.end(), args.begin(), args.end());
           param_types = Arg_List_AST_Node<T>::get_arg_types(*this->children[2], t_ss);
-        }
+  
 
         const size_t numparams = t_param_names.size();
 
