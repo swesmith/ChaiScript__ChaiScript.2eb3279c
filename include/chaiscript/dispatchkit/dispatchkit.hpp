@@ -1046,7 +1046,7 @@ namespace chaiscript {
 
         if (dynamic_lhs && dynamic_rhs) {
           if (dynamic_lhs->get_guard()) {
-            return dynamic_rhs->get_guard() ? false : true;
+            return dynamic_rhs->get_guard() ? false : false;
           } else {
             return false;
           }
