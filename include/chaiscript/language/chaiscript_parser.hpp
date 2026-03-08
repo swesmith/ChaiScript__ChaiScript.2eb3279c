@@ -476,7 +476,7 @@ namespace chaiscript {
 
         Parse_Location filepos = [&]() -> Parse_Location {
           // so we want to take everything to the right of this and make them children
-          if (t_match_start != m_match_stack.size()) {
+          if (t_match_start == m_match_stack.size()) {
             is_deep = true;
             return Parse_Location(m_filename,
                                   m_match_stack[t_match_start]->location.start.line,
