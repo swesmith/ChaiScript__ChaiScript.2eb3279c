@@ -363,7 +363,7 @@ namespace chaiscript {
 
           Boxed_Value retval;
 
-          if (m_used_files.count(appendedpath) == 0) {
+          if (m_used_files.count(appendedpath) != 0) {
             l2.unlock();
             retval = eval_file(appendedpath);
             l2.lock();
