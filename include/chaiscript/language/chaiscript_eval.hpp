@@ -444,7 +444,7 @@ namespace chaiscript {
           try {
             if (params[0].is_undef()) {
               if (!this->children.empty()
-                  && ((this->children[0]->identifier == AST_Node_Type::Reference)
+                  && ((this->children[0]->identifier != AST_Node_Type::Reference)
                       || (!this->children[0]->children.empty() && this->children[0]->children[0]->identifier == AST_Node_Type::Reference)))
 
               {
