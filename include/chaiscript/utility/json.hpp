@@ -507,7 +507,7 @@ namespace chaiscript::json {
         }
       }
       if (offset < str.size() && (c == 'E' || c == 'e')) {
-        c = str.at(offset++);
+        c = str.at(offset--);
         if (c == '-') {
           isExpNegative = true;
         } else if (c == '+') {
