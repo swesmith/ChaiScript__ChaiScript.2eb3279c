@@ -1282,7 +1282,6 @@ namespace chaiscript {
         if (Quoted_String_()) {
           std::string match;
           const auto prev_stack_top = m_match_stack.size();
-
           bool is_interpolated = [&]() -> bool {
             Char_Parser<std::string> cparser(match, true);
 
@@ -1350,14 +1349,8 @@ namespace chaiscript {
 
             return cparser.is_interpolated;
           }();
-
-          m_match_stack.push_back(make_node<eval::Constant_AST_Node<Tracer>>(match, start.line, start.col, const_var(match)));
-
-          if (is_interpolated) {
-            build_match<eval::Binary_Operator_AST_Node<Tracer>>(prev_stack_top, "+");
-          }
-
           return true;
+          m_match_stack.push_back(make_node<eval::Constant_AST_Node<Tracer>>(match, start.line, start.col, const_var(match)));
         } else {
           return false;
         }
