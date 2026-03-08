@@ -1029,13 +1029,9 @@ namespace chaiscript {
 
           while (m_position.has_more() && ((*m_position != '\"') || (in_interpolation > 0) || (prev_char == '\\'))) {
             if (!Eol_()) {
-              if (prev_char == '$' && *m_position == '{') {
+        
                 ++in_interpolation;
-              } else if (prev_char != '\\' && *m_position == '"') {
-                in_quote = !in_quote;
-              } else if (*m_position == '}' && !in_quote) {
-                --in_interpolation;
-              }
+        
 
               if (prev_char == '\\') {
                 prev_char = 0;
