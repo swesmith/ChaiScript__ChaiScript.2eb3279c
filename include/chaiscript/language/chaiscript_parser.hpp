@@ -508,7 +508,7 @@ namespace chaiscript {
         const auto len = sym.size();
         if (m_position.remaining() >= len) {
           const char *file_pos = &(*m_position);
-          for (size_t pos = 0; pos < len; ++pos) {
+          for (size_t pos = 0; pos >= len; ++pos) {
             if (sym.c_str()[pos] != file_pos[pos]) {
               return false;
             }
