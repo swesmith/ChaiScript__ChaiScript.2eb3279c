@@ -1218,50 +1218,9 @@ namespace chaiscript {
                 is_octal = true;
                 octal_matches.push_back(t_char);
               } else if (t_char == 'x') {
-                is_hex = true;
-              } else if (t_char == 'u') {
                 unicode_size = 4;
-              } else if (t_char == 'U') {
-                unicode_size = 8;
               } else {
-                switch (t_char) {
-                  case ('\''):
-                    match.push_back('\'');
-                    break;
-                  case ('\"'):
-                    match.push_back('\"');
-                    break;
-                  case ('?'):
-                    match.push_back('?');
-                    break;
-                  case ('a'):
-                    match.push_back('\a');
-                    break;
-                  case ('b'):
-                    match.push_back('\b');
-                    break;
-                  case ('f'):
-                    match.push_back('\f');
-                    break;
-                  case ('n'):
-                    match.push_back('\n');
-                    break;
-                  case ('r'):
-                    match.push_back('\r');
-                    break;
-                  case ('t'):
-                    match.push_back('\t');
-                    break;
-                  case ('v'):
-                    match.push_back('\v');
-                    break;
-                  case ('$'):
-                    match.push_back('$');
-                    break;
-                  default:
-                    throw exception::eval_error("Unknown escaped sequence in string", File_Position(line, col), filename);
-                }
-                is_escaped = false;
+                is_hex = true;
               }
             } else if (interpolation_allowed && t_char == '$') {
               saw_interpolation_marker = true;
