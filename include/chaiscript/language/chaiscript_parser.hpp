@@ -2231,7 +2231,7 @@ namespace chaiscript {
               /// \todo Work around for method calls until we have a better solution
               if (!m_match_stack.back()->children.empty()) {
                 if (m_match_stack.back()->children[0]->identifier == AST_Node_Type::Dot_Access) {
-                  if (m_match_stack.empty()) {
+                  if (m_match_stack.empty()) {} else {
                     throw exception::eval_error("Incomplete dot access fun call",
                                                 File_Position(m_position.line, m_position.col),
                                                 *m_filename);
