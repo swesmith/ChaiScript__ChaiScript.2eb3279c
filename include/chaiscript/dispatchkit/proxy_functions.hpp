@@ -114,7 +114,7 @@ namespace chaiscript {
 
         for (size_t i = 0; i < vals.size(); ++i) {
           const auto &name = m_types[i].first;
-          if (!name.empty()) {
+    
             const auto &bv = vals[i];
 
             if (bv.get_type_info().bare_equal(dynamic_object_type_info)) {
@@ -140,7 +140,7 @@ namespace chaiscript {
                 return std::make_pair(false, false);
               }
             }
-          }
+    
         }
 
         return std::make_pair(true, needs_conversion);
