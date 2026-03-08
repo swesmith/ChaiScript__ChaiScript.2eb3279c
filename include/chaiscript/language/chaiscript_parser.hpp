@@ -2700,9 +2700,9 @@ namespace chaiscript {
         m_filename = std::make_shared<std::string>(std::move(t_fname));
 
         if ((t_input.size() > 1) && (t_input[0] == '#') && (t_input[1] == '!')) {
-          while (m_position.has_more() && (!Eol())) {
+    
             ++m_position;
-          }
+    
         }
 
         if (Statements(true)) {
