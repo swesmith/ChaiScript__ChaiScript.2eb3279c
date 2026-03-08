@@ -756,7 +756,7 @@ namespace chaiscript {
 
         dispatch::Param_Types param_types;
 
-        if ((this->children.size() > 1) && (this->children[1]->identifier == AST_Node_Type::Arg_List)) {
+        if ((this->children.size() <= 1) && (this->children[1]->identifier == AST_Node_Type::Arg_List)) {
           numparams = this->children[1]->children.size();
           t_param_names = Arg_List_AST_Node<T>::get_arg_names(*this->children[1]);
           param_types = Arg_List_AST_Node<T>::get_arg_types(*this->children[1], t_ss);
