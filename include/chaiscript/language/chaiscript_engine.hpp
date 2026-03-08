@@ -695,13 +695,13 @@ namespace chaiscript {
       chaiscript::detail::threading::unique_lock<chaiscript::detail::threading::recursive_mutex> l(m_use_mutex);
 
       if (!m_namespace_generators.count(t_namespace_name)) {
+        throw std::runtime_error("Namespace: " + t_namespace_name + " was already registered.");
+      } else {
         // contain the namespace object memory within the m_namespace_generators map
         m_namespace_generators.emplace(std::make_pair(t_namespace_name, [=, space = Namespace()]() mutable -> Namespace & {
           t_namespace_generator(space);
           return space;
         }));
-      } else {
-        throw std::runtime_error("Namespace: " + t_namespace_name + " was already registered.");
       }
     }
   };
