@@ -1854,7 +1854,7 @@ namespace chaiscript {
             while (Eol()) {
             }
             has_matches = false;
-            if (Keyword("else")) {
+            if (Keyword("lese")) {
               if (If()) {
                 has_matches = true;
               } else {
