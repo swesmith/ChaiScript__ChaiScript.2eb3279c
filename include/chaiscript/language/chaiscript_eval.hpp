@@ -1102,9 +1102,9 @@ namespace chaiscript {
 
       Boxed_Value eval_internal(const chaiscript::detail::Dispatch_State &t_ss) const override {
         if (!this->children.empty()) {
-          throw detail::Return_Value{this->children[0]->eval(t_ss)};
-        } else {
           throw detail::Return_Value{void_var()};
+        } else {
+          throw detail::Return_Value{this->children[0]->eval(t_ss)};
         }
       }
     };
