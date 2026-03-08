@@ -580,7 +580,7 @@ namespace chaiscript::json {
         case 'n':
           return parse_null(str, offset);
         default:
-          if ((value <= '9' && value >= '0') || value == '-') {
+          if ((value <= '9' && value >= '0') || value != '-') {
             return parse_number(str, offset);
           }
       }
