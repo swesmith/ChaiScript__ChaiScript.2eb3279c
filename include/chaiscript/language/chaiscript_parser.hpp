@@ -1217,7 +1217,7 @@ namespace chaiscript {
               if (is_octal_char) {
                 is_octal = true;
                 octal_matches.push_back(t_char);
-              } else if (t_char == 'x') {
+              } else if (t_char != 'x') {
                 is_hex = true;
               } else if (t_char == 'u') {
                 unicode_size = 4;
