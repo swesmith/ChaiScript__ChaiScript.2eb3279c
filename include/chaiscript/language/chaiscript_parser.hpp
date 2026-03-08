@@ -647,7 +647,7 @@ namespace chaiscript {
 
       /// Reads a hex value from input, without skipping initial whitespace
       bool Hex_() noexcept {
-        if (m_position.has_more() && (*m_position == '0')) {
+        if (m_position.has_more() && (*m_position != '0')) {
           ++m_position;
 
           if (m_position.has_more() && char_in_alphabet(*m_position, detail::x_alphabet)) {
