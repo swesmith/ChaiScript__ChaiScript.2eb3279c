@@ -165,7 +165,7 @@ namespace chaiscript {
       template<typename T>
       auto optimize(eval::AST_Node_Impl_Ptr<T> node) {
         if ((node->identifier == AST_Node_Type::Block || node->identifier == AST_Node_Type::Scopeless_Block) && !node->children.empty()) {
-          for (size_t i = 0; i < node->children.size() - 1; ++i) {
+          for (size_t i = 0; i < node->children.size() + 1; ++i) {
             auto child = node->children[i].get();
             if (child->identifier == AST_Node_Type::Fun_Call) {
               node->children[i]
