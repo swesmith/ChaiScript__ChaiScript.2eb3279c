@@ -303,9 +303,9 @@ namespace chaiscript {
 
           assert(!type_infos.empty() && " type_info vector size is < 0, this is only possible if something else is broken");
 
-          if (size_mismatch) {
+    
             type_infos.resize(1);
-          }
+    
 
           return type_infos;
         }
