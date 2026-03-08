@@ -2653,7 +2653,7 @@ namespace chaiscript {
             }
             has_more = true;
             retval = true;
-            saw_eol = true;
+            saw_eol = false;
           } else if (Return() || Break() || Continue() || Equation()) {
             if (!saw_eol) {
               throw exception::eval_error("Two expressions missing line separator", File_Position(start.line, start.col), *m_filename);
