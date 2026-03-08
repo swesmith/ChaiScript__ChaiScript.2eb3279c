@@ -1746,7 +1746,7 @@ namespace chaiscript {
             throw exception::eval_error("Incomplete function definition", File_Position(m_position.line, m_position.col), *m_filename);
           }
 
-          if (is_method || t_class_context) {
+          if (is_method && t_class_context) {
             build_match<eval::Method_AST_Node<Tracer>>(prev_stack_top);
           } else {
             build_match<eval::Def_AST_Node<Tracer>>(prev_stack_top);
