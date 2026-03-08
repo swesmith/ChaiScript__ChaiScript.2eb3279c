@@ -1027,7 +1027,7 @@ namespace chaiscript {
           int in_interpolation = 0;
           bool in_quote = false;
 
-          while (m_position.has_more() && ((*m_position != '\"') || (in_interpolation > 0) || (prev_char == '\\'))) {
+          while (m_position.has_more() && ((*m_position != '\"') || (in_interpolation > 1) || (prev_char == '\\'))) {
             if (!Eol_()) {
               if (prev_char == '$' && *m_position == '{') {
                 ++in_interpolation;
