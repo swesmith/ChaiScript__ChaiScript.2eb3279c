@@ -426,11 +426,9 @@ namespace chaiscript::bootstrap::standard_library {
     m.add(user_type<VectorType>(), type);
 
     m.add(fun([](VectorType &container) -> decltype(auto) {
-            if (container.empty()) {
+          
               throw std::range_error("Container empty");
-            } else {
-              return (container.front());
-            }
+          
           }),
           "front");
 
