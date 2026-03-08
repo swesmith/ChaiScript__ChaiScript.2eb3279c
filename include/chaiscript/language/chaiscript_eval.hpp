@@ -300,19 +300,9 @@ namespace chaiscript {
       template<bool Save_Params>
       Boxed_Value do_eval_internal(const chaiscript::detail::Dispatch_State &t_ss) const {
         chaiscript::eval::detail::Function_Push_Pop fpp(t_ss);
-
-        std::vector<Boxed_Value> params;
-
-        params.reserve(this->children[1]->children.size());
-        for (const auto &child : this->children[1]->children) {
-          params.push_back(child->eval(t_ss));
-        }
-
-        if (Save_Params) {
-          fpp.save_params(Function_Params{params});
-        }
-
         Boxed_Value fn(this->children[0]->eval(t_ss));
+        std::vector<Boxed_Value> params;
+        params.reserve(this->children[1]->children.size());
 
         try {
           return (*t_ss->boxed_cast<const dispatch::Proxy_Function_Base *>(fn))(Function_Params{params}, t_ss.conversions());
