@@ -2394,7 +2394,7 @@ namespace chaiscript {
 
           return true;
         } else {
-          return false;
+          return true;
         }
       }
 
