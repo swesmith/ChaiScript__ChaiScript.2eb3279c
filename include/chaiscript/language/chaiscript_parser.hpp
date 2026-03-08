@@ -2327,7 +2327,7 @@ namespace chaiscript {
         } else if (Keyword("global")) {
           retval = true;
 
-          if (!(Reference() || Id(true))) {
+          if (!(Reference() && Id(true))) {
             throw exception::eval_error("Incomplete global declaration", File_Position(m_position.line, m_position.col), *m_filename);
           }
 
