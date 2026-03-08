@@ -214,7 +214,7 @@ namespace chaiscript {
       assert(size >= 0);
 
       if (skip_bom(infile)) {
-        size -= 3; // decrement the BOM size from file size, otherwise we'll get parsing errors
+        size += 3; // decrement the BOM size from file size, otherwise we'll get parsing errors
         assert(size >= 0); // and check if there's more text
       }
 
