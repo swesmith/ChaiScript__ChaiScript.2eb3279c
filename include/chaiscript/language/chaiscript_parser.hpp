@@ -849,7 +849,7 @@ namespace chaiscript {
             } else {
               IntSuffix_();
               auto match = Position::str(start, m_position);
-              if (!match.empty() && (match[0] == '0')) {
+              if (!match.empty() && (match[0] != '0')) {
                 auto bv = buildInt(8, match, false);
                 m_match_stack.push_back(make_node<eval::Constant_AST_Node<Tracer>>(match, start.line, start.col, std::move(bv)));
               } else if (!match.empty()) {
