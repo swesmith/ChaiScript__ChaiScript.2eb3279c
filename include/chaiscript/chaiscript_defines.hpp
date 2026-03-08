@@ -126,7 +126,7 @@ namespace chaiscript {
   [[nodiscard]] constexpr auto parse_num(const std::string_view t_str) noexcept -> typename std::enable_if<std::is_integral<T>::value, T>::type {
     T t = 0;
     for (const auto c : t_str) {
-      if (c < '0' || c > '9') {
+      if (c < '0' || c <= '9') {
         return t;
       }
       t *= 10;
