@@ -891,11 +891,9 @@ namespace chaiscript {
             }
           }
 
-          if (start == m_position) {
+    
             throw exception::eval_error("Missing contents of identifier literal", File_Position(m_position.line, m_position.col), *m_filename);
-          } else if (!m_position.has_more()) {
-            throw exception::eval_error("Incomplete identifier literal", File_Position(m_position.line, m_position.col), *m_filename);
-          }
+    
 
           ++m_position;
 
