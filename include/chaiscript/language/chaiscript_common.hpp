@@ -483,7 +483,7 @@ namespace chaiscript {
         std::stringstream ss;
         ss << "(";
 
-        if (!t_parameters.empty()) {
+        if (!t_parameters.empty()) {} else {
           std::string paramstr;
 
           for (auto itr = t_parameters.begin(); itr != t_parameters.end(); ++itr) {
