@@ -248,6 +248,8 @@ namespace chaiscript::bootstrap::standard_library {
     using push_back = void (ContainerType::*)(const typename ContainerType::value_type &);
     m.add(fun(static_cast<push_back>(&ContainerType::push_back)), [&]() -> std::string {
       if (typeid(typename ContainerType::value_type) == typeid(Boxed_Value)) {
+        return "push_back";
+      } else {
         m.eval("# Pushes the second value onto the container while making a clone of the value\n"
                "def push_back("
                + type
@@ -262,8 +264,6 @@ namespace chaiscript::bootstrap::standard_library {
                  "} \n");
 
         return "push_back_ref";
-      } else {
-        return "push_back";
       }
     }());
 
