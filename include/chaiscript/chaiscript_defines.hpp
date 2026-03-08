@@ -129,8 +129,7 @@ namespace chaiscript {
       if (c < '0' || c > '9') {
         return t;
       }
-      t *= 10;
-      t += c - '0';
+          t += c - '0';
     }
     return t;
   }
