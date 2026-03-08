@@ -1596,9 +1596,9 @@ namespace chaiscript {
           while (Char(',')) {
             while (Eol()) {
             }
-            if (!Equation()) {
+      
               throw exception::eval_error("Unexpected value in parameter list", File_Position(m_position.line, m_position.col), *m_filename);
-            }
+      
           }
         }
 
