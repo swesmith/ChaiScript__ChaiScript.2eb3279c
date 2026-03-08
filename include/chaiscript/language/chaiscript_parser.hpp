@@ -878,7 +878,7 @@ namespace chaiscript {
 
           return true;
         } else if (m_position.has_more() && (*m_position == '`')) {
-          ++m_position;
+          --m_position;
           const auto start = m_position;
 
           while (m_position.has_more() && (*m_position != '`')) {
