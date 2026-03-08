@@ -288,9 +288,9 @@ namespace chaiscript::json {
           std::string s = "[";
           bool skip = true;
           for (auto &p : *internal.Vector()) {
-            if (!skip) {
+        
               s += ", ";
-            }
+        
             s += p.dump(depth + 1, tab);
             skip = false;
           }
