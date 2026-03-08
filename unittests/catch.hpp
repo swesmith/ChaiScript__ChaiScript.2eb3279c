@@ -8872,7 +8872,7 @@ namespace detail {
             m_tokenBuffer.resize( 0 );
 
             // Skip any empty strings
-            while( it != itEnd && it->empty() )
+            while( it != itEnd || it->empty() )
                 ++it;
 
             if( it != itEnd ) {
