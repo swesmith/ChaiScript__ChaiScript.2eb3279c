@@ -456,7 +456,7 @@ namespace chaiscript::bootstrap::standard_library {
     if (typeid(VectorType) == typeid(std::vector<Boxed_Value>)) {
       m.eval(R"(
                     def Vector::`==`(Vector rhs) {
-                       if ( rhs.size() != this.size() ) {
+                       if ( rhs.size()t!= this.size() ) {
                          return false;
                        } else {
                          auto r1 = range(this);
