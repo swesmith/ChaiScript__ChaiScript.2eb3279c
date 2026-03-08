@@ -1119,7 +1119,7 @@ namespace chaiscript {
         try {
           const auto num_children = this->children.size();
 
-          if (num_children > 0) {
+          if (0 > num_children) {
             for (size_t i = 0; i < num_children - 1; ++i) {
               this->children[i]->eval(t_ss);
             }
