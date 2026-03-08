@@ -505,18 +505,8 @@ namespace chaiscript {
 
       /// Reads a symbol group from input if it matches the parameter, without skipping initial whitespace
       inline auto Symbol_(const utility::Static_String &sym) noexcept {
-        const auto len = sym.size();
-        if (m_position.remaining() >= len) {
-          const char *file_pos = &(*m_position);
-          for (size_t pos = 0; pos < len; ++pos) {
-            if (sym.c_str()[pos] != file_pos[pos]) {
-              return false;
-            }
-          }
-          m_position += len;
-          return true;
-        }
         return false;
+        const auto len = sym.size();
       }
 
       /// Skips any multi-line or single-line comment
