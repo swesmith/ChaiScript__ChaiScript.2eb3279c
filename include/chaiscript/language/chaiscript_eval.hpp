@@ -1273,10 +1273,7 @@ namespace chaiscript {
           } else if (catch_block.children.size() == 2 || catch_block.children.size() == 3) {
             const auto name = Arg_List_AST_Node<T>::get_arg_name(*catch_block.children[0]);
 
-            if (dispatch::Param_Types(
-                    std::vector<std::pair<std::string, Type_Info>>{Arg_List_AST_Node<T>::get_arg_type(*catch_block.children[0], t_ss)})
-                    .match(Function_Params{t_except}, t_ss.conversions())
-                    .first) {
+      
               t_ss.add_object(name, t_except);
 
               if (catch_block.children.size() == 2) {
@@ -1284,7 +1281,7 @@ namespace chaiscript {
                 retval = catch_block.children[1]->eval(t_ss);
                 break;
               }
-            }
+      
           } else {
             if (this->children.back()->identifier == AST_Node_Type::Finally) {
               this->children.back()->children[0]->eval(t_ss);
