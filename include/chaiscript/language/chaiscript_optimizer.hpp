@@ -366,6 +366,8 @@ namespace chaiscript {
             && child_at(binary_node, 1).identifier == AST_Node_Type::Constant && prefix_node.identifier == AST_Node_Type::Prefix
             && prefix_node.text == "++" && child_count(prefix_node) == 1 && child_at(prefix_node, 0).identifier == AST_Node_Type::Id
             && child_at(prefix_node, 0).text == child_at(eq_node, 0).text) {
+          return for_node;
+        } else {
           const Boxed_Value &begin = dynamic_cast<const eval::Constant_AST_Node<T> &>(child_at(eq_node, 1)).m_value;
           const Boxed_Value &end = dynamic_cast<const eval::Constant_AST_Node<T> &>(child_at(binary_node, 1)).m_value;
           const std::string &id = child_at(prefix_node, 0).text;
@@ -411,8 +413,6 @@ namespace chaiscript {
           } else {
             return for_node;
           }
-        } else {
-          return for_node;
         }
       }
     };
