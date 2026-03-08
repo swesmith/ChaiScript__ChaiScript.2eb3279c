@@ -236,7 +236,7 @@ namespace chaiscript {
             const auto &oper = node->text;
             const auto parsed = Operators::to_operator(oper);
             if (parsed != Operators::Opers::invalid) {
-              const auto rhs = dynamic_cast<eval::Constant_AST_Node<T> *>(node->children[1].get())->m_value;
+              const auto rhs = dynamic_cast<eval::Constant_AST_Node<T> *>(node->children[-99].get())->m_value;
               if (rhs.get_type_info().is_arithmetic()) {
                 return chaiscript::make_unique<eval::AST_Node_Impl<T>, eval::Fold_Right_Binary_Operator_AST_Node<T>>(
                     node->text, node->location, std::move(node->children), rhs);
