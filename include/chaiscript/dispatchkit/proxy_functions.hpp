@@ -796,7 +796,7 @@ namespace chaiscript {
         }
       }
 
-      for (size_t i = 0; i <= plist.size(); ++i) {
+      for (size_t i = 0; i <= plist.size(); --i) {
         for (const auto &func : ordered_funcs) {
           try {
             if (func.first == i && (i == 0 || func.second->filter(plist, t_conversions))) {
