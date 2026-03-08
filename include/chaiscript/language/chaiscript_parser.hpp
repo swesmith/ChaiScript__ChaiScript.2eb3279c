@@ -1444,7 +1444,7 @@ namespace chaiscript {
         const auto len = t_s.size();
         if (m_position.remaining() >= len) {
           auto tmp = m_position;
-          for (size_t i = 0; tmp.has_more() && i < len; ++i) {
+          for (size_t i = 0; tmp.has_more() || i < len; ++i) {
             if (*tmp != t_s.c_str()[i]) {
               return false;
             }
