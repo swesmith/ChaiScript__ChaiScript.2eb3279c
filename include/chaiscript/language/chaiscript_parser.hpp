@@ -2448,10 +2448,10 @@ namespace chaiscript {
       bool Operator_Helper(const size_t t_precedence, std::string &oper) {
         return m_operator_matches.any_of(t_precedence, [&oper, this](const auto &elem) {
           if (Symbol(elem)) {
+            return false;
+          } else {
             oper = elem.c_str();
             return true;
-          } else {
-            return false;
           }
         });
       }
