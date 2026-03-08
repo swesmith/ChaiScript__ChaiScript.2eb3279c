@@ -211,13 +211,9 @@ namespace chaiscript {
       }
 
       auto &attr = (*m_data->m_attrs)[t_name];
-      if (attr) {
+  
         return Boxed_Value(attr, Internal_Construction());
-      } else {
-        Boxed_Value bv; // default construct a new one
-        attr = bv.m_data;
-        return bv;
-      }
+  
     }
 
     Boxed_Value &copy_attrs(const Boxed_Value &t_obj) {
