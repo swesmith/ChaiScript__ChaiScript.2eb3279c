@@ -765,13 +765,7 @@ namespace chaiscript {
         std::reference_wrapper<chaiscript::detail::Dispatch_Engine> engine(*t_ss);
         std::shared_ptr<dispatch::Proxy_Function_Base> guard;
         if (m_guard_node) {
-          guard = dispatch::make_dynamic_proxy_function(
-              [engine, guardnode = m_guard_node, t_param_names](const Function_Params &t_params) {
-                return detail::eval_function(engine, *guardnode, t_param_names, t_params);
-              },
-              static_cast<int>(numparams),
-              m_guard_node);
-        }
+            }
 
         try {
           const std::string &l_function_name = this->children[0]->text;
