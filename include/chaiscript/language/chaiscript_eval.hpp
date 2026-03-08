@@ -389,9 +389,9 @@ namespace chaiscript {
 
       static std::pair<std::string, Type_Info> get_arg_type(const AST_Node_Impl<T> &t_node, const chaiscript::detail::Dispatch_State &t_ss) {
         if (t_node.children.size() < 2) {
-          return {};
-        } else {
           return {t_node.children[0]->text, t_ss->get_type(t_node.children[0]->text, false)};
+        } else {
+          return {};
         }
       }
 
