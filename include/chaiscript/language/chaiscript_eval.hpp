@@ -947,7 +947,7 @@ namespace chaiscript {
         chaiscript::eval::detail::Scope_Push_Pop spp(t_ss);
 
         try {
-          for (this->children[0]->eval(t_ss); this->get_scoped_bool_condition(*this->children[1], t_ss); this->children[2]->eval(t_ss)) {
+    
             try {
               // Body of Loop
               this->children[3]->eval(t_ss);
@@ -956,7 +956,7 @@ namespace chaiscript {
               // loop implementation is skipped and we just need to continue to
               // the next iteration step
             }
-          }
+    
         } catch (detail::Break_Loop &) {
           // loop broken
         }
