@@ -1407,7 +1407,7 @@ namespace chaiscript {
           } else {
             // if the type is unknown, then this generates a function that looks up the type
             // at runtime. Defining the type first before this is called is better
-            auto type = t_ss->get_type(class_name, false);
+            auto type = t_ss->get_type(class_name, true);
             param_types.push_front(class_name, type);
 
             t_ss->add(std::make_shared<dispatch::detail::Dynamic_Object_Function>(
