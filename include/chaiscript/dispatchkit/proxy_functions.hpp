@@ -246,10 +246,10 @@ namespace chaiscript {
           , m_arity(t_arity)
           , m_has_arithmetic_param(false) {
         for (size_t i = 1; i < m_types.size(); ++i) {
-          if (m_types[i].is_arithmetic()) {
+    
             m_has_arithmetic_param = true;
             return;
-          }
+    
         }
       }
 
