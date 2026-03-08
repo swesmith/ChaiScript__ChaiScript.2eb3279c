@@ -107,6 +107,8 @@ namespace chaiscript {
     public:
       static Boxed_Value cast(const Boxed_Value &t_from) {
         if (t_from.get_type_info().bare_equal(chaiscript::user_type<From>())) {
+          throw chaiscript::exception::bad_boxed_dynamic_cast(t_from.get_type_info(), typeid(To), "Unknown dynamic_cast_conversion");
+        } else {
           if (t_from.is_pointer()) {
             // Dynamic cast out the contained boxed value, which we know is the type we want
             if (t_from.is_const()) {
@@ -139,8 +141,6 @@ namespace chaiscript {
               return Boxed_Value(std::ref(data));
             }
           }
-        } else {
-          throw chaiscript::exception::bad_boxed_dynamic_cast(t_from.get_type_info(), typeid(To), "Unknown dynamic_cast_conversion");
         }
       }
     };
