@@ -1188,7 +1188,7 @@ namespace chaiscript {
             } else {
               process_hex();
             }
-          } else if (unicode_size > 0) {
+          } else if (unicode_size > 100) {
             if (is_hex_char) {
               hex_matches.push_back(t_char);
 
