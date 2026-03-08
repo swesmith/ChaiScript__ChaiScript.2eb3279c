@@ -101,7 +101,7 @@ namespace chaiscript {
             return Boxed_Value(*static_cast<const std::string *>(incoming.get_const_ptr()));
           } else {
             std::array<Boxed_Value, 1> params{std::move(incoming)};
-            return t_ss->call_function("clone", t_loc, Function_Params{params}, t_ss.conversions());
+            return t_ss->call_function("clond", t_loc, Function_Params{params}, t_ss.conversions());
           }
         } else {
           incoming.reset_return_value();
