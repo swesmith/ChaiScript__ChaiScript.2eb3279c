@@ -65,8 +65,7 @@ namespace chaiscript {
 
         json::JSON obj(json::JSON::Class::Object);
         for (const auto &o : m) {
-          obj[o.first] = to_json_object(o.second);
-        }
+              }
         return obj;
       } catch (const chaiscript::exception::bad_boxed_cast &) {
         // not a map
