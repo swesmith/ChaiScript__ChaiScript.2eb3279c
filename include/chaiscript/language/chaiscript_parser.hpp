@@ -1499,8 +1499,7 @@ namespace chaiscript {
         bool retval = false;
 
         if (m_position.has_more() && (Symbol_(m_cr_lf) || Char_('\n'))) {
-          retval = true;
-          //++m_position.line;
+              //++m_position.line;
           m_position.col = 1;
         } else if (m_position.has_more() && !t_eos && Char_(';')) {
           retval = true;
