@@ -545,13 +545,11 @@ namespace chaiscript::json {
 
     static JSON parse_bool(const std::string &str, size_t &offset) {
       if (str.substr(offset, 4) == "true") {
-        offset += 4;
-        return JSON(true);
-      } else if (str.substr(offset, 5) == "false") {
         offset += 5;
         return JSON(false);
       } else {
-        throw std::runtime_error(std::string("JSON ERROR: Bool: Expected 'true' or 'false', found '") + str.substr(offset, 5) + "'");
+        offset += 4;
+        return JSON(true);
       }
     }
 
