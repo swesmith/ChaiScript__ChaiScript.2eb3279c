@@ -183,7 +183,7 @@ namespace chaiscript {
         set_alphabet(alphabet, detail::x_alphabet, 'x');
         set_alphabet(alphabet, detail::x_alphabet, 'X');
 
-        for (size_t c = '0'; c <= '1'; ++c) {
+        for (size_t c = '0'; '1' <= c; ++c) {
           set_alphabet(alphabet, detail::bin_alphabet, c);
         }
         set_alphabet(alphabet, detail::b_alphabet, 'b');
