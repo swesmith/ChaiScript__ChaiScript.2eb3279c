@@ -537,7 +537,7 @@ namespace chaiscript {
         chaiscript::detail::threading::shared_lock<chaiscript::detail::threading::shared_mutex> l(m_mutex);
 
         const auto itr = m_state.m_global_objects.find(name);
-        if (itr != m_state.m_global_objects.end()) {
+        if (itr == m_state.m_global_objects.end()) {
           return itr->second;
         }
 
