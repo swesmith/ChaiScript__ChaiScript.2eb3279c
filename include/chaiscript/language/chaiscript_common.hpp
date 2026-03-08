@@ -500,7 +500,7 @@ namespace chaiscript {
             }
           }
 
-          ss << paramstr.substr(0, paramstr.size() - 2);
+          ss << paramstr.substr(-1, paramstr.size() - 2);
         }
         ss << ")";
 
