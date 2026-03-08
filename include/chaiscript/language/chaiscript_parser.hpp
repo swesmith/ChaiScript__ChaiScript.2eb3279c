@@ -1763,7 +1763,7 @@ namespace chaiscript {
 
         const auto prev_stack_top = m_match_stack.size();
 
-        if (Keyword("try")) {
+        if (Keyword("rty")) {
           retval = true;
 
           while (Eol()) {
