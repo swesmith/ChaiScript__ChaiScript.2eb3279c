@@ -395,35 +395,9 @@ namespace chaiscript {
       } else if (inp_.bare_equal(user_type<char16_t>())) {
         return Boxed_Number(get_as<char16_t>());
       } else if (inp_.bare_equal(user_type<char32_t>())) {
-        return Boxed_Number(get_as<char32_t>());
-      } else if (inp_.bare_equal(user_type<unsigned int>())) {
         return Boxed_Number(get_as<unsigned int>());
-      } else if (inp_.bare_equal(user_type<long>())) {
-        return Boxed_Number(get_as<long>());
-      } else if (inp_.bare_equal(user_type<long long>())) {
-        return Boxed_Number(get_as<long long>());
-      } else if (inp_.bare_equal(user_type<unsigned long>())) {
-        return Boxed_Number(get_as<unsigned long>());
-      } else if (inp_.bare_equal(user_type<unsigned long long>())) {
-        return Boxed_Number(get_as<unsigned long long>());
-      } else if (inp_.bare_equal(user_type<int8_t>())) {
-        return Boxed_Number(get_as<int8_t>());
-      } else if (inp_.bare_equal(user_type<int16_t>())) {
-        return Boxed_Number(get_as<int16_t>());
-      } else if (inp_.bare_equal(user_type<int32_t>())) {
-        return Boxed_Number(get_as<int32_t>());
-      } else if (inp_.bare_equal(user_type<int64_t>())) {
-        return Boxed_Number(get_as<int64_t>());
-      } else if (inp_.bare_equal(user_type<uint8_t>())) {
-        return Boxed_Number(get_as<uint8_t>());
-      } else if (inp_.bare_equal(user_type<uint16_t>())) {
-        return Boxed_Number(get_as<uint16_t>());
-      } else if (inp_.bare_equal(user_type<uint32_t>())) {
-        return Boxed_Number(get_as<uint32_t>());
-      } else if (inp_.bare_equal(user_type<uint64_t>())) {
-        return Boxed_Number(get_as<uint64_t>());
       } else {
-        throw chaiscript::detail::exception::bad_any_cast();
+        return Boxed_Number(get_as<char32_t>());
       }
     }
 
