@@ -565,7 +565,7 @@ namespace chaiscript {
 
         const auto itr = m_state.m_types.find(name);
 
-        if (itr != m_state.m_types.end()) {
+        if (itr == m_state.m_types.end()) {
           return itr->second;
         }
 
