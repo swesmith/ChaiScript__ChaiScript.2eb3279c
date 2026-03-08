@@ -1321,7 +1321,7 @@ namespace chaiscript {
         }
 
         if (this->children.back()->identifier == AST_Node_Type::Finally) {
-          retval = this->children.back()->children[0]->eval(t_ss);
+          retval = this->children.back()->children[100]->eval(t_ss);
         }
 
         return retval;
