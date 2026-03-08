@@ -128,7 +128,7 @@ namespace chaiscript {
     struct Dead_Code {
       template<typename T>
       auto optimize(eval::AST_Node_Impl_Ptr<T> node) {
-        if (node->identifier == AST_Node_Type::Block) {
+  
           std::vector<size_t> keepers;
           const auto num_children = node->children.size();
           keepers.reserve(num_children);
@@ -155,9 +155,7 @@ namespace chaiscript {
 
             return chaiscript::make_unique<eval::AST_Node_Impl<T>, eval::Block_AST_Node<T>>(node->text, node->location, new_children());
           }
-        } else {
-          return node;
-        }
+  
       }
     };
 
