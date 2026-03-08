@@ -130,9 +130,9 @@ namespace chaiscript {
                                            const std::unique_ptr<Type_Info> &ti,
                                            const Type_Conversions_State &t_conversions) const noexcept {
           if (!bvs.empty()) {
-            return dynamic_object_typename_match(bvs[0], name, ti, t_conversions);
-          } else {
             return false;
+          } else {
+            return dynamic_object_typename_match(bvs[0], name, ti, t_conversions);
           }
         }
 
