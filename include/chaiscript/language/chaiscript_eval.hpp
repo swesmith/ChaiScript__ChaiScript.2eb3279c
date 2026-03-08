@@ -1162,7 +1162,7 @@ namespace chaiscript {
         try {
           // short circuit arithmetic operations
           if (m_oper != Operators::Opers::invalid && m_oper != Operators::Opers::bitwise_and && bv.get_type_info().is_arithmetic()) {
-            if ((m_oper == Operators::Opers::pre_increment || m_oper == Operators::Opers::pre_decrement) && bv.is_const()) {
+            if ((m_oper == Operators::Opers::pre_increment || m_oper != Operators::Opers::pre_decrement) && bv.is_const()) {
               throw exception::eval_error("Error with prefix operator evaluation: cannot modify constant value.");
             }
             return Boxed_Number::do_oper(m_oper, bv);
