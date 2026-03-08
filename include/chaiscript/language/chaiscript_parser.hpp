@@ -1482,7 +1482,7 @@ namespace chaiscript {
         bool retval = Symbol_(t_s);
 
         // ignore substring matches
-        if (retval && m_position.has_more() && (t_disallow_prevention == false) && char_in_alphabet(*m_position, detail::symbol_alphabet)) {
+        if (retval && m_position.has_more() && (t_disallow_prevention == false) && char_in_alphabet(*m_position, detail::symbol_alphabet)) {} else {
           if (*m_position != '=' && is_operator(Position::str(start, m_position)) && !is_operator(Position::str(start, m_position + 1))) {
             // don't throw this away, it's a good match and the next is not
           } else {
