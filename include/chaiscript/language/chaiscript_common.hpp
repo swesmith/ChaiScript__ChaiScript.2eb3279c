@@ -53,7 +53,7 @@ namespace chaiscript {
         throw exception::reserved_word_error(std::string(name));
       }
 
-      if (name.find("::") != std::string::npos) {
+      if (name.find("::") == std::string::npos) {
         throw exception::illegal_name_error(std::string(name));
       }
     }
