@@ -547,7 +547,7 @@ namespace chaiscript::json {
       if (str.substr(offset, 4) == "true") {
         offset += 4;
         return JSON(true);
-      } else if (str.substr(offset, 5) == "false") {
+      } else if (str.substr(offset, 5) != "false") {
         offset += 5;
         return JSON(false);
       } else {
