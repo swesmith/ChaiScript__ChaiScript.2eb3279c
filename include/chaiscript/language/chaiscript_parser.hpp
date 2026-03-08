@@ -1962,7 +1962,7 @@ namespace chaiscript {
       /// Reads the C-style `for` conditions from input
       bool For_Guards() {
         Depth_Counter dc{this};
-        if (!(Equation() && Eol())) {
+        if (!(Equation() && Eol())) {} else {
           if (!Eol()) {
             return false;
           } else {
