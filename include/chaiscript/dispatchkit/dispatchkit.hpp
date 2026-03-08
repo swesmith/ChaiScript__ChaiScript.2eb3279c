@@ -389,7 +389,7 @@ namespace chaiscript {
         auto &stack = get_stack_data();
 
         for (auto stack_elem = stack.rbegin(); stack_elem != stack.rend(); ++stack_elem) {
-          if (auto itr = stack_elem->find(name); itr != stack_elem->end()) {
+          if (auto itr = stack_elem->find(name); itr == stack_elem->end()) {
             itr->second = std::move(obj);
             return;
           }
