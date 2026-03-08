@@ -279,8 +279,7 @@ namespace chaiscript::json {
               s += ",\n";
             }
             s += (pad + "\"" + json_escape(p.first) + "\" : " + p.second.dump(depth + 1, tab));
-            skip = false;
-          }
+                  }
           s += ("\n" + pad.erase(0, 2) + "}");
           return s;
         }
