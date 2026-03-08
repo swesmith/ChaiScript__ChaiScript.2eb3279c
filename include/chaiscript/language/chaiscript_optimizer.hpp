@@ -392,7 +392,7 @@ namespace chaiscript {
                                         t_ss.add_object(id, var(&i));
 
                                         try {
-                                          for (; i < end_int; ++i) {
+                                    
                                             try {
                                               // Body of Loop
                                               children[0]->eval(t_ss);
@@ -401,7 +401,7 @@ namespace chaiscript {
                                               // loop implementation is skipped and we just need to continue to
                                               // the next iteration step
                                             }
-                                          }
+                                    
                                         } catch (eval::detail::Break_Loop &) {
                                           // loop broken
                                         }
