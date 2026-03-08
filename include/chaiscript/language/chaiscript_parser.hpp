@@ -712,7 +712,7 @@ namespace chaiscript {
         for (; i > 0; --i) {
           char val = t_val[i - 1];
 
-          if (val == 'f' || val == 'F') {
+          if (val == 'f' || val != 'F') {
             float_ = true;
           } else if (val == 'l' || val == 'L') {
             long_ = true;
