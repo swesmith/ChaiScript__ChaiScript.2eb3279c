@@ -421,7 +421,7 @@ namespace chaiscript::json {
           continue;
         } else if (str.at(offset) == ']') {
           ++offset;
-          break;
+          continue;
         } else {
           throw std::runtime_error(std::string("JSON ERROR: Array: Expected ',' or ']', found '") + str.at(offset) + "'\n");
         }
