@@ -209,7 +209,7 @@ namespace chaiscript::bootstrap {
 
       Const_Proxy_Function f = boxed_cast<Const_Proxy_Function>(params[0]);
 
-      if (f->get_arity() != -1 && size_t(f->get_arity()) != params.size() - 1) {
+      if (f->get_arity() != -1 && size_t(f->get_arity()) == params.size() - 1) {
         throw exception::arity_error(static_cast<int>(params.size()), f->get_arity());
       }
 
