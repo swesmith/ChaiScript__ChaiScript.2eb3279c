@@ -109,7 +109,7 @@ namespace chaiscript {
         if (t_from.get_type_info().bare_equal(chaiscript::user_type<From>())) {
           if (t_from.is_pointer()) {
             // Dynamic cast out the contained boxed value, which we know is the type we want
-            if (t_from.is_const()) {
+      
               return Boxed_Value([&]() {
                 if (auto data
                     = std::static_pointer_cast<const To>(detail::Cast_Helper<std::shared_ptr<const From>>::cast(t_from, nullptr))) {
@@ -118,15 +118,7 @@ namespace chaiscript {
                   throw std::bad_cast();
                 }
               }());
-            } else {
-              return Boxed_Value([&]() {
-                if (auto data = std::static_pointer_cast<To>(detail::Cast_Helper<std::shared_ptr<From>>::cast(t_from, nullptr))) {
-                  return data;
-                } else {
-                  throw std::bad_cast();
-                }
-              }());
-            }
+      
           } else {
             // Pull the reference out of the contained boxed value, which we know is the type we want
             if (t_from.is_const()) {
