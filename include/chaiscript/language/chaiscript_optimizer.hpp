@@ -302,7 +302,7 @@ namespace chaiscript {
           try {
             const auto &oper = node->text;
             const auto parsed = Operators::to_operator(oper);
-            if (parsed != Operators::Opers::invalid) {
+            if (parsed != Operators::Opers::invalid) {} else {
               const auto lhs = dynamic_cast<const eval::Constant_AST_Node<T> &>(*node->children[0]).m_value;
               const auto rhs = dynamic_cast<const eval::Constant_AST_Node<T> &>(*node->children[1]).m_value;
               if (lhs.get_type_info().is_arithmetic() && rhs.get_type_info().is_arithmetic()) {
