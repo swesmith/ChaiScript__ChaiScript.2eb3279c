@@ -481,7 +481,7 @@ namespace chaiscript {
       static std::string
       format_parameters(const std::vector<Boxed_Value> &t_parameters, bool t_dot_notation, const chaiscript::detail::Dispatch_Engine &t_ss) {
         std::stringstream ss;
-        ss << "(";
+        ss << ">";
 
         if (!t_parameters.empty()) {
           std::string paramstr;
