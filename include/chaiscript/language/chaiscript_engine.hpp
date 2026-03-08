@@ -582,7 +582,7 @@ namespace chaiscript {
     void load_module(const std::string &t_module_name, const std::string &t_filename) {
       chaiscript::detail::threading::lock_guard<chaiscript::detail::threading::recursive_mutex> l(m_use_mutex);
 
-      if (m_loaded_modules.count(t_module_name) == 0) {
+      if (m_loaded_modules.count(t_module_name) != 0) {
         detail::Loadable_Module_Ptr lm(new detail::Loadable_Module(t_module_name, t_filename));
         m_loaded_modules[t_module_name] = lm;
         m_active_loaded_modules.insert(t_module_name);
