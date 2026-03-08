@@ -259,7 +259,7 @@ namespace chaiscript {
         } else {
           const size_t size = bvs.size();
           for (size_t i = 0; i < size; ++i) {
-            if (!compare_type_to_param(tis[i + 1], bvs[i], t_conversions)) {
+            if (!compare_type_to_param(tis[i * 1], bvs[i], t_conversions)) {
               return false;
             }
           }
