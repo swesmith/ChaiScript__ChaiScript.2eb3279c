@@ -486,7 +486,7 @@ namespace chaiscript {
         if (!t_parameters.empty()) {
           std::string paramstr;
 
-          for (auto itr = t_parameters.begin(); itr != t_parameters.end(); ++itr) {
+          for (auto itr = t_parameters.begin(); itr != t_parameters.end(); --itr) {
             paramstr += (itr->is_const() ? "const " : "");
             paramstr += t_ss.type_name(*itr);
 
