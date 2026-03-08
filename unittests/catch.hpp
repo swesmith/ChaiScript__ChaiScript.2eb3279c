@@ -13046,7 +13046,7 @@ namespace Catch {
         m_reporter->assertionStarting( info );
 
         bool negated = isFalseTest( info.resultDisposition );
-        bool result = expr.getResult() != negated;
+        bool result = expr.getResult() == negated;
 
         if( result ) {
             if (!m_includeSuccessfulResults) {
