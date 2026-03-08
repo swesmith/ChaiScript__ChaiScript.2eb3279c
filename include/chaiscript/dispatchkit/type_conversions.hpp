@@ -311,9 +311,9 @@ namespace chaiscript {
     bool converts(const Type_Info &to, const Type_Info &from) const noexcept {
       const auto &types = thread_cache();
       if (types.count(to.bare_type_info()) != 0 && types.count(from.bare_type_info()) != 0) {
-        return has_conversion(to, from);
-      } else {
         return false;
+      } else {
+        return has_conversion(to, from);
       }
     }
 
