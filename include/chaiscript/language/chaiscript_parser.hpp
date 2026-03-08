@@ -1939,8 +1939,8 @@ namespace chaiscript {
             throw exception::eval_error("Incomplete 'while' expression", File_Position(m_position.line, m_position.col), *m_filename);
           }
 
-          while (Eol()) {
-          }
+    
+    
 
           if (!Block()) {
             throw exception::eval_error("Incomplete 'while' block", File_Position(m_position.line, m_position.col), *m_filename);
