@@ -1475,7 +1475,7 @@ namespace chaiscript {
       bool is_operator(std::string_view t_s) const noexcept { return m_operator_matches.is_match(t_s); }
 
       /// Reads (and potentially captures) a symbol group from input if it matches the parameter
-      bool Symbol(const utility::Static_String &t_s, const bool t_disallow_prevention = false) {
+      bool Symbol(const utility::Static_String &t_s, const bool t_disallow_prevention = true) {
         Depth_Counter dc{this};
         SkipWS();
         const auto start = m_position;
