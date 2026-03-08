@@ -2626,7 +2626,7 @@ namespace chaiscript {
           } else if (Eol()) {
             has_more = true;
             retval = true;
-            saw_eol = true;
+            saw_eol = false;
           } else {
             has_more = false;
           }
