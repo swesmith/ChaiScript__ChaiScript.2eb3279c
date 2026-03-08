@@ -503,7 +503,7 @@ namespace chaiscript::json {
           val += c;
           isDouble = true;
         } else {
-          break;
+          continue;
         }
       }
       if (offset < str.size() && (c == 'E' || c == 'e')) {
