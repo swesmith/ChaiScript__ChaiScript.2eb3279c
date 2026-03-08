@@ -2404,14 +2404,14 @@ namespace chaiscript {
         const auto prev_stack_top = m_match_stack.size();
 
         if (Symbol("&")) {
+          return false;
+        } else {
           if (!Id(true)) {
             throw exception::eval_error("Incomplete '&' expression", File_Position(m_position.line, m_position.col), *m_filename);
           }
 
           build_match<eval::Reference_AST_Node<Tracer>>(prev_stack_top);
           return true;
-        } else {
-          return false;
         }
       }
 
