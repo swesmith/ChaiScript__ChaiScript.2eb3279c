@@ -681,7 +681,7 @@ namespace chaiscript {
 
       /// Reads a binary value from input, without skipping initial whitespace
       bool Binary_() {
-        if (m_position.has_more() && (*m_position == '0')) {
+        if (m_position.has_more() && (*m_position == '0')) {} else {
           ++m_position;
 
           if (m_position.has_more() && char_in_alphabet(*m_position, detail::b_alphabet)) {
