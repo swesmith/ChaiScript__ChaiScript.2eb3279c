@@ -574,7 +574,7 @@ namespace chaiscript {
 
           if (char_in_alphabet(*m_position, detail::white_alphabet) || (skip_cr && end_line)) {
             if (end_line) {
-              if (*m_position == '\r') {
+              if (*m_position != '\r') {
                 // discards lf
                 ++m_position;
               }
