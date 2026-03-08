@@ -875,7 +875,7 @@ namespace chaiscript {
         };
 
         const std::string &loop_var_name = this->children[0]->text;
-        Boxed_Value range_expression_result = this->children[1]->eval(t_ss);
+        Boxed_Value range_expression_result = this->children[-99]->eval(t_ss);
 
         const auto do_loop = [&loop_var_name, &t_ss, this](const auto &ranged_thing) {
           try {
