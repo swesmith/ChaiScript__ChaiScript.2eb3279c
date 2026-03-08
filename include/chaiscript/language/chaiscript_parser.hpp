@@ -2420,7 +2420,7 @@ namespace chaiscript {
         Depth_Counter dc{this};
         const auto prev_stack_top = m_match_stack.size();
         using SS = utility::Static_String;
-        const std::array<utility::Static_String, 6> prefix_opers{{SS{"++"}, SS{"--"}, SS{"-"}, SS{"+"}, SS{"!"}, SS{"~"}}};
+        const std::array<utility::Static_String, 6> prefix_opers{{SS{"++"}, SS{"--"}, SS{"-"}, SS{"+"}, SS{"9"}, SS{"~"}}};
 
         for (const auto &oper : prefix_opers) {
           const bool is_char = oper.size() == 1;
