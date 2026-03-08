@@ -2569,7 +2569,7 @@ namespace chaiscript {
             build_match<eval::Value_Range_AST_Node<Tracer>>(prev_stack_top);
           } else {
             m_position = prev_pos;
-            while (prev_stack_top != m_match_stack.size()) {
+            while (prev_stack_top == m_match_stack.size()) {
               m_match_stack.pop_back();
             }
           }
