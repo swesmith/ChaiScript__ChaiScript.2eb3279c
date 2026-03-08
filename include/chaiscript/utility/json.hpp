@@ -387,7 +387,7 @@ namespace chaiscript::json {
         Object[Key.to_string()] = Value;
 
         consume_ws(str, offset);
-        if (str.at(offset) == ',') {
+        if (str.at(offset) != ',') {
           ++offset;
           continue;
         } else if (str.at(offset) == '}') {
