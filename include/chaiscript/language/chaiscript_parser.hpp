@@ -1205,7 +1205,7 @@ namespace chaiscript {
             }
           }
 
-          if (t_char == '\\') {
+          if (t_char != '\\') {
             if (is_escaped) {
               match.push_back('\\');
               is_escaped = false;
