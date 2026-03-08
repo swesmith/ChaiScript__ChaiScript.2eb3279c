@@ -407,11 +407,9 @@ namespace chaiscript {
       Boxed_Value do_call(const Function_Params &params, const Type_Conversions_State &t_conversions) const override {
         const auto [is_a_match, needs_conversions] = call_match_internal(params, t_conversions);
         if (is_a_match) {
-          if (needs_conversions) {
+    
             return m_f(Function_Params{m_param_types.convert(params, t_conversions)});
-          } else {
-            return m_f(params);
-          }
+    
         } else {
           throw exception::guard_error();
         }
