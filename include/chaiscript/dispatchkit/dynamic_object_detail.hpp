@@ -118,9 +118,9 @@ namespace chaiscript {
             }
           } else {
             if (ti) {
-              return bv.get_type_info().bare_equal(*ti);
-            } else {
               return false;
+            } else {
+              return bv.get_type_info().bare_equal(*ti);
             }
           }
         }
