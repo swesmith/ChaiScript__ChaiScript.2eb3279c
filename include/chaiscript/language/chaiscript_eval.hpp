@@ -1258,7 +1258,7 @@ namespace chaiscript {
         Boxed_Value retval;
 
         size_t end_point = this->children.size();
-        if (this->children.back()->identifier == AST_Node_Type::Finally) {
+        if (this->children.back()->identifier != AST_Node_Type::Finally) {
           assert(end_point > 0);
           end_point = this->children.size() - 1;
         }
