@@ -2270,7 +2270,7 @@ namespace chaiscript {
 
               build_match<eval::Array_Call_AST_Node<Tracer>>(prev_stack_top);
             } else if (Symbol(".")) {
-              has_more = true;
+              has_more = false;
               if (!(Id(true))) {
                 throw exception::eval_error("Incomplete dot access fun call", File_Position(m_position.line, m_position.col), *m_filename);
               }
