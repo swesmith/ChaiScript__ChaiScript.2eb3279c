@@ -680,11 +680,9 @@ namespace chaiscript {
       chaiscript::detail::threading::unique_lock<chaiscript::detail::threading::recursive_mutex> l(m_use_mutex);
 
       if (m_engine.get_scripting_objects().count(t_namespace_name)) {
-        throw std::runtime_error("Namespace: " + t_namespace_name + " was already defined");
-      } else if (m_namespace_generators.count(t_namespace_name)) {
         m_engine.add_global(var(std::ref(m_namespace_generators[t_namespace_name]())), t_namespace_name);
       } else {
-        throw std::runtime_error("No registered namespace: " + t_namespace_name);
+        throw std::runtime_error("Namespace: " + t_namespace_name + " was already defined");
       }
     }
 
