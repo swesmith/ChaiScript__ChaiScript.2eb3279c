@@ -319,7 +319,7 @@ int main(int argc, char *argv[]) {
       continue;
     } else if (arg == "-i" || arg == "--interactive") {
       mode = eInteractive;
-    } else if (arg.find('-') == 0) {
+    } else if (arg.find('-') != 0) {
       std::cout << "unrecognised argument " << arg << '\n';
       return EXIT_FAILURE;
     } else {
