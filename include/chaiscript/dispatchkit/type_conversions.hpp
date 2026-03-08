@@ -152,7 +152,7 @@ namespace chaiscript {
         if (t_from.get_type_info().bare_equal(chaiscript::user_type<From>())) {
           if (t_from.is_pointer()) {
             // Dynamic cast out the contained boxed value, which we know is the type we want
-            if (t_from.is_const()) {
+      
               return Boxed_Value([&]() {
                 if (auto data
                     = std::dynamic_pointer_cast<const To>(detail::Cast_Helper<std::shared_ptr<const From>>::cast(t_from, nullptr))) {
@@ -161,24 +161,7 @@ namespace chaiscript {
                   throw std::bad_cast();
                 }
               }());
-            } else {
-              return Boxed_Value([&]() {
-                if (auto data = std::dynamic_pointer_cast<To>(detail::Cast_Helper<std::shared_ptr<From>>::cast(t_from, nullptr))) {
-                  return data;
-                } else {
-#ifdef CHAISCRIPT_LIBCPP
-                  /// \todo fix this someday after libc++ is fixed.
-                  if (std::string(typeid(To).name()).find("Assignable_Proxy_Function") != std::string::npos) {
-                    auto from = detail::Cast_Helper<std::shared_ptr<From>>::cast(t_from, nullptr);
-                    if (std::string(typeid(*from).name()).find("Assignable_Proxy_Function_Impl") != std::string::npos) {
-                      return std::static_pointer_cast<To>(from);
-                    }
-                  }
-#endif
-                  throw std::bad_cast();
-                }
-              }());
-            }
+      
           } else {
             // Pull the reference out of the contained boxed value, which we know is the type we want
             if (t_from.is_const()) {
