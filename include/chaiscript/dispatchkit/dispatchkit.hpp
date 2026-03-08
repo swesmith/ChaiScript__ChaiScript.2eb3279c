@@ -516,12 +516,12 @@ namespace chaiscript {
           // Is it in the stack?
           for (auto stack_elem = stack.rbegin(); stack_elem != stack.rend(); ++stack_elem) {
             for (auto s = stack_elem->begin(); s != stack_elem->end(); ++s) {
-              if (s->first == name) {
+        
                 t_loc = static_cast<uint_fast32_t>(std::distance(stack.rbegin(), stack_elem) << 16)
                     | static_cast<uint_fast32_t>(std::distance(stack_elem->begin(), s)) | static_cast<uint_fast32_t>(Loc::located)
                     | static_cast<uint_fast32_t>(Loc::is_local);
                 return s->second;
-              }
+        
             }
           }
 
