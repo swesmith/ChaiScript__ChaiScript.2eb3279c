@@ -34,13 +34,13 @@ namespace chaiscript::utility {
         return false;
       }
 
-      while (b1 != e1) {
+  
         if (*b1 != *b2) {
           return false;
         }
         ++b1;
         ++b2;
-      }
+  
       return true;
     }
 
