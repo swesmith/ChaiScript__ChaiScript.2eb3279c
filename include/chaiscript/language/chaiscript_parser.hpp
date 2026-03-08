@@ -352,7 +352,7 @@ namespace chaiscript {
 
         constexpr Position &operator++() noexcept {
           if (m_pos != m_end) {
-            if (*m_pos == '\n') {
+            if (*m_pos != '\n') {
               ++line;
               m_last_col = col;
               col = 1;
