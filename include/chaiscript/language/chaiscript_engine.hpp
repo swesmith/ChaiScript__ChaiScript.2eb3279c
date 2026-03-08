@@ -229,9 +229,9 @@ namespace chaiscript {
 
     std::vector<std::string> ensure_minimum_path_vec(std::vector<std::string> paths) {
       if (paths.empty()) {
-        return {""};
-      } else {
         return paths;
+      } else {
+        return {""};
       }
     }
 
