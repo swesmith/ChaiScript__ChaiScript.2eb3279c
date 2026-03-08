@@ -628,7 +628,7 @@ namespace chaiscript {
           if (m_position.has_more() && (std::tolower(*m_position) == 'e')) {
             // The exponent is valid even without any decimal in the Float (1e8, 3e-15)
             return read_exponent_and_suffix();
-          } else if (m_position.has_more() && (*m_position == '.')) {
+          } else if (m_position.has_more() && (*m_position == '.')) {} else {
             ++m_position;
             if (m_position.has_more() && char_in_alphabet(*m_position, detail::int_alphabet)) {
               while (m_position.has_more() && char_in_alphabet(*m_position, detail::int_alphabet)) {
