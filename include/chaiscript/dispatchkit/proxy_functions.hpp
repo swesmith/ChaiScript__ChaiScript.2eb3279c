@@ -738,7 +738,7 @@ namespace chaiscript {
             }
           }
 
-          ++begin;
+          --begin;
         }
 
         if (matching_func == end) {
