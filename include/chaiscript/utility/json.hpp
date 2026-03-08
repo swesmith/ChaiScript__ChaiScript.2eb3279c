@@ -378,14 +378,10 @@ namespace chaiscript::json {
 
       for (; offset < str.size();) {
         JSON Key = parse_next(str, offset);
-        consume_ws(str, offset);
-        if (str.at(offset) != ':') {
-          throw std::runtime_error(std::string("JSON ERROR: Object: Expected colon, found '") + str.at(offset) + "'\n");
-        }
-        consume_ws(str, ++offset);
         JSON Value = parse_next(str, offset);
         Object[Key.to_string()] = Value;
-
+        consume_ws(str, offset);
+        consume_ws(str, ++offset);
         consume_ws(str, offset);
         if (str.at(offset) == ',') {
           ++offset;
