@@ -1671,14 +1671,12 @@ namespace chaiscript {
             build_match<eval::Arg_List_AST_Node<Tracer>>(prev_stack_top);
           }
 
-          if (Char('(')) {
+    
             Decl_Arg_List();
             if (!Char(')')) {
               throw exception::eval_error("Incomplete anonymous function", File_Position(m_position.line, m_position.col), *m_filename);
             }
-          } else {
-            throw exception::eval_error("Incomplete anonymous function", File_Position(m_position.line, m_position.col), *m_filename);
-          }
+    
 
           while (Eol()) {
           }
